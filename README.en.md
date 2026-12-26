@@ -1,0 +1,138 @@
+# Awake for macOS
+
+**One sun to keep DeepSeek Harness tasks running while you step away.**
+
+[简体中文](README.md) | English | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+
+<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS panel">
+
+Awake for macOS is a sleep-prevention plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop on macOS. It uses the built-in `caffeinate` utility to keep the Mac awake when needed: always, or only while agents and background jobs are running. You can also let the display sleep and lock while keeping the system and tasks running.
+
+## Features
+
+- **Three modes**: `Off`, `Always on`, and `Only while tasks run`.
+- **Task mode**: keeps the Mac awake while any agent, queued agent message, or background job is active; after everything finishes, the wake lock is released after a grace period (default 60 seconds, configurable 0–300 seconds).
+- **Keep running after display sleep and lock** (optional): the display can sleep and lock according to macOS settings while the system stays awake and tasks continue. When off, the display stays awake as well.
+- **Top-right sun**: click to toggle between off and the last used mode; click the small caret to open the panel for modes and the display-sleep option. Clicking outside the panel, moving focus away, or pressing `Esc` closes it.
+- **Settings page**: `Settings → Stay awake` shows live status, the mode selector, and the display-sleep switch, and is searchable from Settings.
+- **Global actions**: the account menu includes **Reload page** and **Restart app**, available from the conversation, Plugins, Settings, and other pages. Restart asks for confirmation when tasks are still running.
+- **Native and lightweight**: only uses the built-in macOS `caffeinate` process bound to the DSH Host lifetime; no system power settings are changed and no root access is needed.
+- **Menu-bar icon**: shows the official DSH logo in the macOS menu bar with running and recent tasks, opening a session, a new conversation, reload page, stay-awake modes, restart, and quit. Can be turned off in Settings.
+- **UI**: built with official [Radix Themes](https://www.radix-ui.com/themes) components, with dark and light appearance support.
+
+## Screenshots
+
+| Settings page | Global account-menu actions |
+| --- | --- |
+| ![Settings page](assets/screenshot-2.png) | ![Global actions](assets/screenshot-3.png) |
+
+## Requirements
+
+- DeepSeek Harness Desktop on macOS
+- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- macOS only; the Web version and other platforms never start `caffeinate`
+
+## Installation
+
+### Option 1: Install the Release tarball (recommended)
+
+```sh
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.8.1/dsh-awake-for-macos-0.8.1.tgz
+```
+
+Or open **Plugins → Add plugin** in DeepSeek Harness Desktop and paste the tarball URL.
+
+### Option 2: Install from GitHub
+
+```sh
+dsh plugin add github:BlueGene89/dsh-awake-for-macos
+```
+
+The built `client.js` is committed, so no build runs during installation.
+
+### Link a local checkout
+
+```sh
+dsh plugin --profile desktop add link:/absolute/path/to/dsh-awake-for-macos
+```
+
+## Usage
+
+### Top-right sun
+
+- Click the sun to toggle between off and the last used mode.
+- Click the caret next to it to open the panel and choose `Off` / `Always` / `Tasks only`, or turn on **Keep running after display sleep and lock**.
+- Hover over the sun to see the current status.
+
+### Settings page
+
+Open `Settings → Stay awake` to see live status and the active `caffeinate` process, switch modes, toggle the display-sleep option, and choose the grace delay in task mode.
+
+### Global actions
+
+Open the account menu at the bottom-left. Between **Settings** and **Send feedback** you will find:
+
+- **Reload page**: reloads only the interface; it does not restart the Host or interrupt running tasks.
+- **Restart app**: restarts DeepSeek Harness and its Host; if tasks are still running, a confirmation dialog is shown first.
+
+### Menu bar
+
+The official DSH whale logo appears in the macOS menu bar. Click it to open the menu:
+
+- **Running / Recent tasks**: click a task to switch to its session
+- **New conversation**: create and open a blank session
+- **Open DeepSeek Harness** and **Reload page**
+- **Stay awake**: Off / Always on / Only while tasks run
+- **Restart app…** and **Quit DeepSeek Harness…**: asks first while tasks are running
+
+Turn off **Show DSH icon in the menu bar** under `Settings → Stay awake → Menu bar`.
+
+The menu-bar whale has three states: **idle** is the default monochrome icon (white on a dark menu bar); **while a task is running** it turns DeepSeek brand blue (`#4D6BFE`, the blue of the DeepSeek mobile app whale) with a repeating light sweep; **while waiting for your confirmation or approval** it turns warm gold with the same sweep (gold takes priority over blue). The sweep repeats about every 2.3 seconds, and the icon returns to monochrome once tasks finish and nothing is waiting. With macOS Reduce Motion enabled, only the static color is shown. Turn off the sweep under `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; the static blue/gold colors remain.
+
+![Menu-bar states: monochrome idle, DeepSeek-blue running sweep, and gold attention sweep](assets/menu-bar-attention.png)
+
+## Configuration
+
+Plugin settings live in the DSH profile's plugin configuration and take effect immediately:
+
+| Key | Default | Values | Description |
+| --- | --- | --- | --- |
+| `mode` | `off` | `off` / `always` / `task` | Off / always on / only while tasks run |
+| `allowDisplaySleep` | `false` | `true` / `false` | `true` lets the display sleep and lock while the system stays awake; `false` keeps the display awake too |
+| `graceSeconds` | `60` | `0`–`300` | Delay before releasing the wake lock after all tasks finish in `task` mode |
+| `showInMenuBar` | `true` | `true` / `false` | Show the DSH icon in the macOS menu bar (Desktop only) |
+| `attentionAnimation` | `true` | `true` / `false` | Keep playing the blue / gold light sweep while tasks run or await confirmation (static colors remain when off; macOS Reduce Motion always wins) |
+
+## How it works and privacy
+
+- Awakening is done by a fixed-argument `caffeinate` child process tied to the DSH Host process; it exits when DSH quits or the plugin is disabled or removed.
+- No system power settings are modified, and no `sudo` or background daemon is required.
+- Plugin status and configuration are read/written only through loopback DSH routes; nothing is sent to third parties.
+- Restarting reopens the current app locally through `open`.
+
+## Development
+
+Requires Node.js 22+ and npm:
+
+```sh
+# install UI dependencies and rebuild client.js
+cd ui
+npm ci
+npm run build
+
+# run the full check suite from the repository root
+cd ..
+npm run check
+```
+
+Repository layout:
+
+- `index.js`, `lib/` — DSH Host logic and macOS app control
+- `client.js` — prebuilt browser bundle
+- `ui/` — UI source (React + official Radix Themes) and build script
+- `test/` — unit tests for the state machine and app control
+- `locale/` — localized plugin metadata and description entry points
+
+## License
+
+[MIT](LICENSE)

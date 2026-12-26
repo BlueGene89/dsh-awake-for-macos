@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awake for macOS",
+    "description": "Mantiene el Mac despierto según sea necesario: desactivado, siempre activo o solo mientras hay agentes o trabajos en segundo plano en ejecución. Opcionalmente sigue funcionando después de que la pantalla se apague y se bloquee. Se controla desde el sol superior derecho, la página de ajustes y el menú de la cuenta con acciones globales de recargar página y reiniciar la aplicación.",
+    "detail": "README.es.md"
+  }
+}

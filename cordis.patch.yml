@@ -1,0 +1,10 @@
+# dsh-awake-for-macos: one host row + one web client half (wired by dsh.client).
+- insert:
+    - id: dsh-awake-for-macos
+      name: dsh-awake-for-macos
+      config:
+        mode: off
+        allowDisplaySleep: false
+        graceSeconds: 60
+        showInMenuBar: true
+        attentionAnimation: true

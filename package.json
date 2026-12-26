@@ -1,0 +1,85 @@
+{
+  "name": "dsh-awake-for-macos",
+  "version": "0.8.1",
+  "private": true,
+  "description": "Keep a Mac awake for DeepSeek Harness: always on or only while tasks run, with optional display sleep. macOS desktop only.",
+  "author": "BlueGene89",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BlueGene89/dsh-awake-for-macos.git"
+  },
+  "homepage": "https://github.com/BlueGene89/dsh-awake-for-macos#readme",
+  "bugs": {
+    "url": "https://github.com/BlueGene89/dsh-awake-for-macos/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "macos",
+    "keep-awake",
+    "prevent-sleep",
+    "caffeinate",
+    "radix-themes"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "README.ja.md",
+    "README.de.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.pt.md",
+    "README.ru.md",
+    "LICENSE",
+    "assets",
+    "native",
+    "ui/build.mjs",
+    "ui/package.json",
+    "ui/package-lock.json",
+    "ui/src"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0",
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.5 <4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:ui": "node ui/build.mjs",
+    "check": "node --check index.js && node --check lib/controller.js && node --check lib/app-control.js && node --check lib/menubar.js && node --check client.js && node --check ui/build.mjs && node --test test/*.test.js"
+  }
+}

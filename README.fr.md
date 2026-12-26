@@ -1,0 +1,138 @@
+# Awake for macOS
+
+**Un soleil pour que les tâches de DeepSeek Harness aillent au bout sans s’interrompre.**
+
+[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | Français | [Português](README.pt.md) | [Русский](README.ru.md)
+
+<img src="assets/screenshot-1.png" width="420" alt="Panneau Awake pour macOS">
+
+Awake for macOS est un plugin anti-veille pour [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop sur macOS. Il utilise l’utilitaire intégré `caffeinate` pour garder le Mac éveillé au besoin : toujours, ou seulement pendant l’exécution d’agents et de tâches en arrière-plan. Vous pouvez aussi autoriser l’extinction et le verrouillage de l’écran tout en laissant le système et les tâches continuer.
+
+## Fonctionnalités
+
+- **Trois modes** : `Désactivé`, `Toujours actif` et `Uniquement avec des tâches`.
+- **Mode tâches** : garde le Mac éveillé tant qu’un agent, un message d’agent en attente ou une tâche en arrière-plan est actif ; une fois tout terminé, le verrouillage est libéré après un délai de grâce (60 secondes par défaut, réglable de 0 à 300 secondes).
+- **Continuer après l’extinction et le verrouillage de l’écran** (facultatif) : l’écran peut s’éteindre et se verrouiller selon les réglages de macOS pendant que le système reste éveillé et que les tâches continuent. Désactivé, l’écran reste allumé lui aussi.
+- **Soleil en haut à droite** : un clic bascule entre désactivé et le dernier mode utilisé ; la petite flèche ouvre le panneau pour choisir le mode et l’option d’écran. Un clic hors du panneau, un changement de focus ou `Échap` le ferme.
+- **Page de réglages** : `Settings → Stay awake` affiche l’état en direct, le sélecteur de mode et l’interrupteur d’écran ; elle est aussi accessible par la recherche des réglages.
+- **Actions globales** : le menu du compte contient **Reload page** (recharger la page) et **Restart app** (redémarrer l’application), disponibles depuis les conversations, Plugins, Réglages et les autres pages. Avec des tâches en cours, le redémarrage demande d’abord confirmation.
+- **Natif et léger** : utilise uniquement le processus `caffeinate` intégré à macOS, lié à la durée de vie de l’hôte DSH ; ne modifie pas les réglages d’énergie du système et ne demande pas de droits root.
+- **Icône de barre des menus** : affiche le logo officiel DSH dans la barre des menus de macOS avec les tâches en cours et récentes, l’ouverture d’une session, une nouvelle conversation, le rechargement de la page, les modes anti-veille, le redémarrage et la fermeture. Peut être désactivée dans les Réglages.
+- **Interface** : composants officiels [Radix Themes](https://www.radix-ui.com/themes), avec thèmes clair et sombre.
+
+## Captures d’écran
+
+| Page de réglages | Actions globales du menu du compte |
+| --- | --- |
+| ![Page de réglages](assets/screenshot-2.png) | ![Actions globales](assets/screenshot-3.png) |
+
+## Configuration requise
+
+- DeepSeek Harness Desktop sous macOS
+- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- macOS uniquement ; la version web et les autres plateformes ne lancent jamais `caffeinate`
+
+## Installation
+
+### Option 1 : installer le paquet de la Release (recommandé)
+
+```sh
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.8.1/dsh-awake-for-macos-0.8.1.tgz
+```
+
+Vous pouvez aussi ouvrir **Plugins → Add plugin** dans DeepSeek Harness Desktop et coller l’URL du paquet.
+
+### Option 2 : installer depuis GitHub
+
+```sh
+dsh plugin add github:BlueGene89/dsh-awake-for-macos
+```
+
+Le fichier `client.js` déjà compilé est inclus : aucune compilation n’a lieu pendant l’installation.
+
+### Lier un dépôt local
+
+```sh
+dsh plugin --profile desktop add link:/chemin/absolu/dsh-awake-for-macos
+```
+
+## Utilisation
+
+### Soleil en haut à droite
+
+- Clic sur le soleil : bascule entre désactivé et le dernier mode utilisé.
+- Clic sur la flèche : ouvre le panneau pour choisir `Désactivé` / `Toujours` / `Tâches uniquement`, ou activer **Continuer après l’extinction et le verrouillage de l’écran**.
+- Survolez le soleil pour voir l’état actuel.
+
+### Page de réglages
+
+Ouvrez `Settings → Stay awake` pour voir l’état en direct et le processus `caffeinate` actif, changer de mode, activer ou non l’extinction de l’écran et régler le délai de grâce en mode tâches.
+
+### Actions globales
+
+Ouvrez le menu du compte en bas à gauche. Entre **Settings** et **Send feedback**, vous trouverez :
+
+- **Reload page** : recharge uniquement l’interface, sans redémarrer l’hôte ni interrompre les tâches en cours.
+- **Restart app** : redémarre DeepSeek Harness et son hôte ; si des tâches sont en cours, une boîte de confirmation s’affiche d’abord.
+
+### Barre des menus
+
+Le logo officiel DSH (baleine) apparaît dans la barre des menus de macOS. Cliquez pour ouvrir le menu :
+
+- **Tâches en cours / récentes** : cliquez sur une tâche pour ouvrir sa session
+- **Nouvelle conversation** : crée et ouvre une session vide
+- **Open DeepSeek Harness** et **Reload page**
+- **Anti-veille** : Désactivé / Toujours actif / Uniquement avec des tâches
+- **Restart app…** et **Quit DeepSeek Harness…** : demande confirmation si des tâches sont en cours
+
+Désactivez **Show DSH icon in the menu bar** dans `Settings → Stay awake → Menu bar`.
+
+La baleine de la barre des menus a trois états : **au repos**, elle utilise l’icône monochrome par défaut (blanche sur une barre sombre) ; **pendant qu’une tâche s’exécute**, elle devient bleu de marque DeepSeek (`#4D6BFE`, le bleu de la baleine de l’application mobile DeepSeek) avec un balayage lumineux répété ; **pendant l’attente de votre confirmation ou autorisation**, elle devient or chaud avec le même balayage (l’or est prioritaire sur le bleu). Le balayage se répète environ toutes les 2,3 secondes et l’icône redevient monochrome une fois les tâches terminées et plus rien en attente. Avec « Réduire les animations » activé dans macOS, seule la couleur statique est affichée. Désactivez le balayage dans `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` ; les couleurs bleu/or statiques restent.
+
+![États de la barre des menus : repos monochrome, balayage bleu en exécution, balayage or en attente de confirmation](assets/menu-bar-attention.png)
+
+## Configuration
+
+Les réglages sont stockés dans la configuration des plugins du profil DSH et s’appliquent immédiatement.
+
+| Clé | Valeur par défaut | Valeurs | Description |
+| --- | --- | --- | --- |
+| `mode` | `off` | `off` / `always` / `task` | Désactivé / toujours actif / uniquement avec des tâches |
+| `allowDisplaySleep` | `false` | `true` / `false` | `true` : l’écran peut s’éteindre et se verrouiller pendant que le système reste éveillé ; `false` : l’écran reste allumé aussi |
+| `graceSeconds` | `60` | `0`–`300` | Délai avant de libérer le verrouillage après la fin de toutes les tâches en mode `task` |
+| `showInMenuBar` | `true` | `true` / `false` | Afficher l’icône DSH dans la barre des menus de macOS (bureau uniquement) |
+| `attentionAnimation` | `true` | `true` / `false` | Répéter le balayage bleu / or pendant l’exécution ou l’attente d’une confirmation (désactivé = couleurs statiques seules ; « Réduire les animations » macOS prioritaire) |
+
+## Fonctionnement et confidentialité
+
+- L’anti-veille repose uniquement sur un processus enfant `caffeinate` aux arguments fixes, lié au processus hôte DSH ; il s’arrête à la fermeture de DSH ou à la désactivation ou suppression du plugin.
+- Aucun réglage d’énergie du système n’est modifié ; ni `sudo` ni service d’arrière-plan ne sont nécessaires.
+- L’état et la configuration ne sont lus et écrits que via des routes DSH locales sur l’interface de bouclage ; aucune donnée n’est envoyée à des tiers.
+- Le redémarrage de l’application rouvre l’application actuelle localement avec `open`.
+
+## Développement
+
+Nécessite Node.js 22+ et npm :
+
+```sh
+# installer les dépendances de l’interface et recompiler client.js
+cd ui
+npm ci
+npm run build
+
+# exécuter toutes les vérifications depuis la racine du dépôt
+cd ..
+npm run check
+```
+
+Structure du dépôt :
+
+- `index.js`, `lib/` — logique de l’hôte DSH et contrôle de l’application macOS
+- `client.js` — paquet navigateur précompilé
+- `ui/` — source de l’interface (React + Radix Themes officiel) et script de compilation
+- `test/` — tests unitaires de la machine à états et du contrôle de l’application
+- `locale/` — métadonnées multilingues et points d’entrée des pages de description
+
+## Licence
+
+[MIT](LICENSE)

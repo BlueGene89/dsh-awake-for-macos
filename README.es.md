@@ -1,0 +1,138 @@
+# Awake for macOS
+
+**Un sol para que las tareas de DeepSeek Harness sigan funcionando mientras te alejas.**
+
+[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | Español | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+
+<img src="assets/screenshot-1.png" width="420" alt="Panel de Awake para macOS">
+
+Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop para macOS. Usa la utilidad integrada `caffeinate` para mantener el Mac despierto cuando hace falta: siempre o solo mientras se ejecutan agentes y trabajos en segundo plano. También puedes permitir que la pantalla se apague y se bloquee mientras el sistema y las tareas siguen activos.
+
+## Funciones
+
+- **Tres modos**: `Desactivado`, `Siempre activo` y `Solo con tareas`.
+- **Modo de tareas**: mantiene el Mac despierto mientras haya agentes, mensajes de agente en cola o trabajos en segundo plano activos; al terminar todo, libera el bloqueo tras un margen de gracia (60 segundos por defecto, configurable entre 0 y 300 segundos).
+- **Seguir tras el apagado y bloqueo de pantalla** (opcional): la pantalla puede apagarse y bloquearse según los ajustes de macOS, mientras el sistema sigue despierto y las tareas continúan. Si está desactivado, la pantalla también permanece encendida.
+- **Sol arriba a la derecha**: un clic alterna entre desactivado y el último modo usado; la pequeña flecha abre el panel para elegir modo y la opción de pantalla. Al hacer clic fuera del panel, cambiar el foco o pulsar `Esc`, se cierra.
+- **Página de ajustes**: `Settings → Stay awake` muestra el estado en vivo, el selector de modo y el interruptor de pantalla; se puede encontrar desde Ajustes.
+- **Acciones globales**: el menú de la cuenta incluye **Reload page** (recargar página) y **Restart app** (reiniciar aplicación), disponibles en conversaciones, Plugins, Ajustes y otras páginas. Al reiniciar con tareas activas, primero pide confirmación.
+- **Nativo y ligero**: solo usa el proceso `caffeinate` integrado en macOS, vinculado a la vida del Host de DSH; no modifica los ajustes de energía del sistema ni necesita root.
+- **Icono en la barra de menús**: muestra el logotipo oficial de DSH en la barra de menús de macOS con tareas en ejecución y recientes, abrir una sesión, nueva conversación, recargar página, modos para evitar la suspensión, reiniciar y salir. Se puede desactivar en Ajustes.
+- **Interfaz**: componentes oficiales de [Radix Themes](https://www.radix-ui.com/themes), con apariencia clara y oscura.
+
+## Capturas
+
+| Página de ajustes | Acciones globales del menú de cuenta |
+| --- | --- |
+| ![Página de ajustes](assets/screenshot-2.png) | ![Acciones globales](assets/screenshot-3.png) |
+
+## Requisitos
+
+- DeepSeek Harness Desktop en macOS
+- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- Solo funciona en macOS; la versión web y otras plataformas no inician `caffeinate`
+
+## Instalación
+
+### Opción 1: instalar el paquete de Release (recomendado)
+
+```sh
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.8.1/dsh-awake-for-macos-0.8.1.tgz
+```
+
+También puedes abrir **Plugins → Add plugin** en DeepSeek Harness Desktop y pegar la URL del paquete.
+
+### Opción 2: instalar desde GitHub
+
+```sh
+dsh plugin add github:BlueGene89/dsh-awake-for-macos
+```
+
+El archivo `client.js` ya está compilado e incluido, por lo que la instalación no requiere compilar nada.
+
+### Enlazar un checkout local
+
+```sh
+dsh plugin --profile desktop add link:/ruta/absoluta/dsh-awake-for-macos
+```
+
+## Uso
+
+### Sol arriba a la derecha
+
+- Clic en el sol: alterna entre desactivado y el último modo usado.
+- Clic en la flecha: abre el panel para elegir `Desactivado` / `Siempre` / `Solo tareas` o activar **Seguir tras el apagado y bloqueo de pantalla**.
+- Al pasar el cursor por el sol se muestra el estado actual.
+
+### Página de ajustes
+
+Abre `Settings → Stay awake` para ver el estado en vivo y el proceso `caffeinate` activo, cambiar de modo, activar o desactivar el apagado de pantalla y elegir el margen de gracia en el modo de tareas.
+
+### Acciones globales
+
+Abre el menú de la cuenta abajo a la izquierda. Entre **Settings** y **Send feedback** encontrarás:
+
+- **Reload page**: solo recarga la interfaz; no reinicia el Host ni interrumpe las tareas activas.
+- **Restart app**: reinicia DeepSeek Harness y el Host; si hay tareas activas, muestra antes un diálogo de confirmación.
+
+### Barra de menús
+
+El logotipo oficial de la ballena de DSH aparece en la barra de menús de macOS. Haz clic para abrir el menú:
+
+- **Tareas en ejecución / recientes**: haz clic en una tarea para abrir su sesión
+- **Nueva conversación**: crea y abre una sesión vacía
+- **Open DeepSeek Harness** y **Reload page**
+- **Evitar suspensión**: Desactivado / Siempre / Solo con tareas
+- **Restart app…** y **Quit DeepSeek Harness…**: pide confirmación si hay tareas activas
+
+Desactiva **Show DSH icon in the menu bar** en `Settings → Stay awake → Menu bar`.
+
+La ballena de la barra de menús tiene tres estados: **inactiva** usa el icono monocromo predeterminado (blanco sobre barra oscura); **con una tarea en ejecución** se vuelve azul de marca DeepSeek (`#4D6BFE`, el azul de la ballena de la app móvil de DeepSeek) con barrido de luz repetido; **mientras espera tu confirmación o aprobación** se vuelve oro cálido con el mismo barrido (el oro tiene prioridad sobre el azul). El barrido se repite aproximadamente cada 2,3 segundos y vuelve al monocromo cuando terminan las tareas y no hay nada esperando. Con «Reducir movimiento» activado en macOS solo se muestra el color estático. Puedes desactivar el barrido en `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; los colores azul/oro estáticos se mantienen.
+
+![Estados de la barra de menús: inactiva monocroma, barrido azul en ejecución y barrido dorado de atención](assets/menu-bar-attention.png)
+
+## Configuración
+
+Los ajustes se guardan en la configuración de plugins del perfil de DSH y tienen efecto inmediato.
+
+| Clave | Valor por defecto | Valores | Descripción |
+| --- | --- | --- | --- |
+| `mode` | `off` | `off` / `always` / `task` | Desactivado / siempre activo / solo con tareas |
+| `allowDisplaySleep` | `false` | `true` / `false` | `true`: la pantalla puede apagarse y bloquearse mientras el sistema sigue despierto; `false`: la pantalla también permanece despierta |
+| `graceSeconds` | `60` | `0`–`300` | Margen de espera antes de liberar el bloqueo cuando terminan todas las tareas en modo `task` |
+| `showInMenuBar` | `true` | `true` / `false` | Mostrar el icono de DSH en la barra de menús de macOS (solo escritorio) |
+| `attentionAnimation` | `true` | `true` / `false` | Repetir el barrido azul / dorado mientras hay tareas en ejecución o se espera confirmación (desactivado = solo colores estáticos; «Reducir movimiento» de macOS manda) |
+
+## Funcionamiento y privacidad
+
+- El bloqueo de suspensión se realiza solo con un proceso hijo `caffeinate` de argumentos fijos, vinculado al proceso Host de DSH; termina al salir de DSH o al desactivar o quitar el plugin.
+- No se modifican los ajustes de energía del sistema y no se necesita `sudo` ni ningún servicio en segundo plano.
+- El estado y la configuración solo se leen y escriben a través de rutas locales de DSH en loopback; no se envían datos a terceros.
+- El reinicio de la aplicación vuelve a abrir la app actual localmente mediante `open`.
+
+## Desarrollo
+
+Requiere Node.js 22+ y npm:
+
+```sh
+# instalar dependencias de la interfaz y reconstruir client.js
+cd ui
+npm ci
+npm run build
+
+# ejecutar las comprobaciones completas desde la raíz
+cd ..
+npm run check
+```
+
+Estructura del repositorio:
+
+- `index.js`, `lib/` — lógica del Host de DSH y control de la app de macOS
+- `client.js` — paquete precompilado del navegador
+- `ui/` — código de la interfaz (React + Radix Themes oficial) y script de compilación
+- `test/` — pruebas unitarias de la máquina de estados y el control de la app
+- `locale/` — metadatos multilingües y puntos de entrada de las páginas de descripción
+
+## Licencia
+
+[MIT](LICENSE)

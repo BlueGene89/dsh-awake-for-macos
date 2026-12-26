@@ -1,0 +1,233 @@
+/* Layout-only additions on top of the official @radix-ui/themes styles.
+   All switches, buttons, selects, radio cards, dialogs, tooltips and callouts
+   come directly from Radix Themes; this file positions our two surfaces. */
+
+.awake-nav-icon { display: inline-flex; align-items: center; justify-content: center; }
+
+/* DSH and its appearance plugins set a global superellipse/squircle
+   corner-shape. Radix Themes is authored for the CSS default (round), so restore
+   round corners across our whole Radix subtree and its portals. Without this,
+   circles (Switch thumb, round icon buttons) render as rounded squares. */
+.radix-themes,
+.radix-themes::before,
+.radix-themes::after,
+.radix-themes *,
+.radix-themes *::before,
+.radix-themes *::after {
+  corner-shape: round !important;
+}
+
+/* Radix Themes treats a root Theme as a full-page surface (min-height:100vh).
+   We mount Theme inside existing DSH slots, so cancel that page-sized minimum. */
+.awake-quick[data-is-root-theme="true"],
+.awake-settings[data-is-root-theme="true"],
+.awake-global-root[data-is-root-theme="true"] {
+  min-height: 0 !important;
+}
+.awake-quick[data-is-root-theme="true"] {
+  /* Radix's root Theme sets z-index:0, which would trap our absolute popover
+     beneath the conversation pane. Keep the header trigger out of a new
+     stacking context so .awake-pop's own z-index can float above content. */
+  z-index: auto !important;
+}
+.awake-global-root {
+  display: contents;
+}
+
+/* App-level Refresh/Restart rows appended to DSH's built-in account menu.
+   These live outside Radix Themes, so mirror the host's MenuRow geometry
+   (34px rows, 14px icon column, 13px label, host hover/focus fills and the
+   host superellipse corner-shape) rather than the Radix button style. */
+.awake-account-actions { display: contents; }
+.awake-account-item-wrap { position: relative; }
+.awake-account-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--dsh-menu-row-height, 34px);
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+@media (hover: hover) {
+  .awake-account-item:hover:not(:disabled) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+.awake-account-item:focus-visible:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+  outline: none;
+}
+.awake-account-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.awake-account-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--dsw-alias-menu-icon);
+}
+.awake-account-icon svg { display: block; width: 14px; height: 14px; }
+.awake-account-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* top-right trigger */
+.awake-quick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+}
+.awake-sun-wrap { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.awake-sun-btn {
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+}
+.awake-sun-btn .awake-sun { display: block; color: currentColor; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22)); }
+.awake-sun-btn[data-accent-color="amber"] .awake-sun { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.26)) drop-shadow(0 0 5px rgba(247, 173, 49, 0.32)); }
+.awake-caret-btn {
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+}
+
+/* floating panel */
+.awake-quick .awake-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: 324px;
+  max-width: calc(100vw - 24px);
+  overflow: visible;
+  box-shadow: var(--shadow-6) !important;
+}
+
+/* Switch pill geometry: always keep the full-radius pill track and circular
+   thumb from Radix Themes even if a host/theme token overrides radius-thumb. */
+.radix-themes .rt-SwitchRoot,
+.radix-themes.rt-SwitchRoot {
+  --radius-thumb: 9999px !important;
+  --switch-border-radius: 9999px !important;
+}
+.radix-themes .rt-SwitchRoot::before,
+.radix-themes.rt-SwitchRoot::before,
+.radix-themes .rt-SwitchThumb,
+.radix-themes.rt-SwitchThumb {
+  border-radius: 9999px !important;
+}
+.awake-pop-status { margin-top: -6px; }
+.awake-pop-desc { margin: 0 !important; line-height: 1.5 !important; }
+.awake-info-btn {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  padding: 0 !important;
+}
+.awake-callout { width: 100%; }
+
+/* status dot */
+.awake-dot { display: inline-block; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--gray-8); }
+.awake-tone-on { background: var(--green-9); box-shadow: 0 0 0 3px var(--green-a3); }
+.awake-tone-warn { background: var(--amber-9); box-shadow: 0 0 0 3px var(--amber-a3); }
+.awake-tone-error { background: var(--red-9); box-shadow: 0 0 0 3px var(--red-a3); }
+.awake-tone-off { background: var(--gray-8); }
+
+/* settings page */
+.awake-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  padding-bottom: 8px;
+}
+.awake-settings > * { flex-shrink: 0; }
+.awake-page-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-3);
+  color: var(--amber-11);
+  background: var(--amber-a3);
+}
+.awake-page-icon .awake-sun { color: var(--amber-11); }
+.awake-status-meta { padding-left: 15px; }
+.awake-foot { margin: 0 !important; line-height: 1.5 !important; }
+
+/* alert dialog icon beside the title */
+.awake-dialog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-3);
+  color: var(--amber-11);
+  background: var(--amber-a3);
+}
+.awake-dialog-icon + .rt-Flex { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .awake-quick *, .awake-settings * { transition: none !important; animation: none !important; }
+}
+
+/* Radix Themes normally fades/slides poppers and dialogs in. In an Electron
+   window that is backgrounded or occluded those animations can freeze at their
+   initial opacity:0 frame, making Tooltips/Select menus appear "missing" even
+   though they are in the accessibility tree. Show every portaled surface
+   immediately, matching the instant popover behaviour. */
+.radix-themes.rt-PopperContent,
+.radix-themes .rt-PopperContent,
+.radix-themes.rt-TooltipContent,
+.radix-themes .rt-TooltipContent,
+.radix-themes.rt-BaseDialogOverlay,
+.radix-themes .rt-BaseDialogOverlay,
+.radix-themes.rt-BaseDialogContent,
+.radix-themes .rt-BaseDialogContent {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* The DSH settings view is itself a high-z-index overlay. Portals created by
+   Radix (Select/Tooltip poppers, AlertDialog overlay) are appended to <body>
+   with no explicit z-index, so they would otherwise render underneath DSH's
+   settings page. Lift only our own Radix portals above the host layers. */
+[data-radix-popper-content-wrapper]:has(.radix-themes) {
+  z-index: 2000 !important;
+}
+.radix-themes.rt-PopperContent,
+.radix-themes .rt-PopperContent,
+.radix-themes.rt-BaseDialogOverlay,
+.radix-themes .rt-BaseDialogOverlay {
+  z-index: 2000 !important;
+}

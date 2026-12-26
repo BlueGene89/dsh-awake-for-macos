@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awake for macOS",
+    "description": "Verhindert bei Bedarf den Ruhezustand des Macs: aus, immer aktiv oder nur während Agenten und Hintergrundaufgaben laufen. Optional läuft alles weiter, nachdem das Display ausgeschaltet und gesperrt wurde. Steuerung über die Sonne oben rechts, die Einstellungsseite und das Kontomenü mit globalem Neuladen und App-Neustart.",
+    "detail": "README.de.md"
+  }
+}

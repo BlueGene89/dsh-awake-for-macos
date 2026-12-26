@@ -1,0 +1,138 @@
+# Awake for macOS
+
+**Eine Sonne, damit DeepSeek-Harness-Aufgaben in Ruhe zu Ende laufen.**
+
+[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+
+<img src="assets/screenshot-1.png" width="420" alt="Awake für macOS Bedienfeld">
+
+Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop unter macOS. Es nutzt das integrierte Dienstprogramm `caffeinate`, um den Mac bei Bedarf wach zu halten: immer oder nur während Agenten und Hintergrundaufgaben laufen. Optional dürfen Display und Bildschirmsperre wie gewohnt einschalten, während System und Aufgaben weiterlaufen.
+
+## Funktionen
+
+- **Drei Modi**: `Aus`, `Immer aktiv` und `Nur bei Aufgaben`.
+- **Aufgabenmodus**: hält den Mac wach, solange Agenten, wartende Agentennachrichten oder Hintergrundaufgaben aktiv sind; nach dem Ende aller Aufgaben wird die Sperre nach einer Wartezeit (Standard 60 Sekunden, einstellbar 0–300 Sekunden) freigegeben.
+- **Nach Display-Schlaf und Sperre weiterlaufen** (optional): Das Display kann gemäß den macOS-Einstellungen schlafen und sich sperren, während das System wach bleibt und Aufgaben weiterlaufen. Ist die Option aus, bleibt auch das Display wach.
+- **Sonne oben rechts**: Klick schaltet zwischen Aus und dem zuletzt verwendeten Modus um; der kleine Pfeil öffnet das Bedienfeld für Modi und die Display-Option. Klick außerhalb des Bedienfelds, Fokuswechsel oder `Esc` schließt es.
+- **Einstellungsseite**: `Settings → Stay awake` zeigt Live-Status, Modusauswahl und Display-Schalter und ist in den Einstellungen durchsuchbar.
+- **Globale Aktionen**: Das Kontomenü enthält **Reload page** (Seite neu laden) und **Restart app** (App neu starten) – verfügbar im Chat, unter Plugins, in den Einstellungen und auf anderen Seiten. Bei laufenden Aufgaben fragt der Neustart vorher nach.
+- **Nativ und leichtgewichtig**: verwendet nur den macOS-eigenen `caffeinate`-Prozess, gebunden an die Laufzeit des DSH-Hosts; Systemeinstellungen für die Energieverwaltung werden nicht verändert, root-Rechte sind nicht nötig.
+- **Menüleisten-Symbol**: zeigt das offizielle DSH-Logo in der macOS-Menüleiste mit laufenden und letzten Aufgaben, Öffnen einer Sitzung, neuem Gespräch, Seite neu laden, Schlafschutz-Modi, Neustart und Beenden. Kann in den Einstellungen ausgeschaltet werden.
+- **Oberfläche**: basiert auf offiziellen [Radix Themes](https://www.radix-ui.com/themes)-Komponenten mit dunkler und heller Darstellung.
+
+## Screenshots
+
+| Einstellungsseite | Globale Aktionen im Kontomenü |
+| --- | --- |
+| ![Einstellungsseite](assets/screenshot-2.png) | ![Globale Aktionen](assets/screenshot-3.png) |
+
+## Voraussetzungen
+
+- DeepSeek Harness Desktop unter macOS
+- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- Nur unter macOS wirksam; Web-Version und andere Plattformen starten kein `caffeinate`
+
+## Installation
+
+### Variante 1: Release-Paket installieren (empfohlen)
+
+```sh
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.8.1/dsh-awake-for-macos-0.8.1.tgz
+```
+
+Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.
+
+### Variante 2: Aus dem GitHub-Repository installieren
+
+```sh
+dsh plugin add github:BlueGene89/dsh-awake-for-macos
+```
+
+Das fertige `client.js` ist enthalten; bei der Installation wird nichts gebaut.
+
+### Lokalen Checkout verknüpfen
+
+```sh
+dsh plugin --profile desktop add link:/absoluter/pfad/dsh-awake-for-macos
+```
+
+## Verwendung
+
+### Sonne oben rechts
+
+- Klick auf die Sonne: schaltet zwischen Aus und dem zuletzt verwendeten Modus um.
+- Klick auf den kleinen Pfeil: öffnet das Bedienfeld für `Aus` / `Immer` / `Nur Aufgaben` sowie **Nach Display-Schlaf und Sperre weiterlaufen**.
+- Beim Überfahren der Sonne wird der aktuelle Status angezeigt.
+
+### Einstellungsseite
+
+Unter `Settings → Stay awake` findest du Live-Status, den aktiven `caffeinate`-Prozess, die drei Modi, den Display-Schalter und die Wartezeit im Aufgabenmodus.
+
+### Globale Aktionen
+
+Öffne das Kontomenü unten links. Zwischen **Settings** und **Send feedback** stehen:
+
+- **Reload page**: lädt nur die Oberfläche neu; Host und laufende Aufgaben werden nicht unterbrochen.
+- **Restart app**: startet DeepSeek Harness und den Host neu; bei laufenden Aufgaben wird zuerst ein Bestätigungsdialog angezeigt.
+
+### Menüleiste
+
+Das offizielle DSH-Wal-Logo erscheint in der macOS-Menüleiste. Ein Klick öffnet das Menü:
+
+- **Laufende / Letzte Aufgaben**: Klick öffnet die zugehörige Sitzung
+- **Neues Gespräch**: leere Sitzung erstellen und öffnen
+- **Open DeepSeek Harness** und **Reload page**
+- **Schlafschutz**: Aus / Immer aktiv / Nur bei Aufgaben
+- **Restart app…** und **Quit DeepSeek Harness…**: bei laufenden Aufgaben wird vorher gefragt
+
+Unter `Settings → Stay awake → Menu bar` lässt sich **Show DSH icon in the menu bar** ausschalten.
+
+Der Wal in der Menüleiste kennt drei Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler Menüleiste); **während eine Aufgabe läuft** wird er DeepSeek-Blau (`#4D6BFE`, das Blau des Wals in der DeepSeek-App) mit wiederholtem Licht-Sweep; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold mit demselben Sweep (Gold hat Vorrang vor Blau). Der Sweep wiederholt sich etwa alle 2,3 Sekunden; nach Ende aller Aufgaben und ohne offene Bestätigung wird der Wal wieder einfarbig. Ist „Bewegung reduzieren“ in macOS aktiv, erscheint nur die statische Farbe. Unter `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` lässt sich der Sweep ausschalten; die statischen Blau-/Goldfarben bleiben.
+
+![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep, goldener Bestätigungs-Sweep](assets/menu-bar-attention.png)
+
+## Konfiguration
+
+Die Einstellungen liegen in der Plugin-Konfiguration des DSH-Profils und wirken sofort.
+
+| Schlüssel | Standard | Werte | Beschreibung |
+| --- | --- | --- | --- |
+| `mode` | `off` | `off` / `always` / `task` | Aus / immer aktiv / nur bei Aufgaben |
+| `allowDisplaySleep` | `false` | `true` / `false` | `true`: Display darf schlafen und sperren, System bleibt wach; `false`: Display bleibt ebenfalls wach |
+| `graceSeconds` | `60` | `0`–`300` | Wartezeit nach Ende aller Aufgaben im Modus `task`, bevor die Wachsperre freigegeben wird |
+| `showInMenuBar` | `true` | `true` / `false` | DSH-Symbol in der macOS-Menüleiste anzeigen (nur Desktop) |
+| `attentionAnimation` | `true` | `true` / `false` | Blauer / goldener Licht-Sweep bei laufenden Aufgaben bzw. offener Bestätigung (aus = nur statische Farben; macOS „Bewegung reduzieren“ hat Vorrang) |
+
+## Funktionsweise und Datenschutz
+
+- Die Wachhaltung erfolgt ausschließlich über einen `caffeinate`-Kindprozess mit festen Argumenten, gebunden an den DSH-Host-Prozess; er endet mit DSH oder beim Deaktivieren/Entfernen des Plugins.
+- Systemeinstellungen für die Energieverwaltung werden nicht verändert; weder `sudo` noch ein Hintergrunddienst wird benötigt.
+- Status und Einstellungen werden nur über lokale DSH-Routen auf der Loopback-Schnittstelle gelesen und geschrieben; an Dritte werden keine Daten gesendet.
+- Der App-Neustart öffnet die aktuelle App lokal über `open`.
+
+## Entwicklung
+
+Erfordert Node.js 22+ und npm:
+
+```sh
+# UI-Abhängigkeiten installieren und client.js neu bauen
+cd ui
+npm ci
+npm run build
+
+# vollständige Prüfung im Repository-Stamm ausführen
+cd ..
+npm run check
+```
+
+Verzeichnisstruktur:
+
+- `index.js`, `lib/` — DSH-Host-Logik und macOS-App-Steuerung
+- `client.js` — vorgefertigtes Browser-Bundle
+- `ui/` — UI-Quellcode (React + offizielle Radix Themes) und Build-Skript
+- `test/` — Unit-Tests für Zustandsautomat und App-Steuerung
+- `locale/` — mehrsprachige Plugin-Metadaten und Einstieg in die Beschreibungsseiten
+
+## Lizenz
+
+[MIT](LICENSE)

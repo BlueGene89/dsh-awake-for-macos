@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awake for macOS",
+    "description": "按需防止 Mac 休眠：关、一直常开，或仅在有 agent / 后台任务时保持唤醒；可选「熄屏锁屏后继续运行」。右上角太阳切换、设置页调整，账号菜单可刷新页面或重启应用。",
+    "detail": "README.md"
+  }
+}

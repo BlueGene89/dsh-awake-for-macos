@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awake for macOS",
+    "description": "Keep this Mac awake as needed: off, always on, or only while agents or background jobs run. Optionally keep running after the display sleeps and locks. Control it from the top-right sun, the Settings page, and the account menu with global reload and restart actions.",
+    "detail": "README.en.md"
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Stay awake">
+  <defs>
+    <radialGradient id="awake-sun-fill" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#FFE9B0"/>
+      <stop offset="55%" stop-color="#FFC45A"/>
+      <stop offset="100%" stop-color="#F2A51A"/>
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="#F7B531" stroke-width="7" stroke-linecap="round">
+    <path d="M64 18v12"/>
+    <path d="M64 98v12"/>
+    <path d="M18 64h12"/>
+    <path d="M98 64h12"/>
+    <path d="M31.5 31.5l8.5 8.5"/>
+    <path d="M88 88l8.5 8.5"/>
+    <path d="M31.5 96.5l8.5-8.5"/>
+    <path d="M88 40l8.5-8.5"/>
+  </g>
+  <circle cx="64" cy="64" r="22" fill="url(#awake-sun-fill)"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Awake for macOS",
+    "description": "Empêche la mise en veille du Mac selon les besoins : désactivé, toujours actif ou uniquement pendant l’exécution d’agents ou de tâches en arrière-plan. Peut continuer après l’extinction et le verrouillage de l’écran. Contrôlable depuis le soleil en haut à droite, la page Paramètres et le menu du compte avec rechargement de page et redémarrage de l’application.",
+    "detail": "README.fr.md"
+  }
+}
