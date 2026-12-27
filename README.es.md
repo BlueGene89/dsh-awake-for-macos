@@ -43,7 +43,7 @@ Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](ht
 ### Opción 1: instalar el paquete de Release (recomendado)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.1/dsh-awake-for-macos-0.9.1.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.2/dsh-awake-for-macos-0.9.2.tgz
 ```
 
 También puedes abrir **Plugins → Add plugin** en DeepSeek Harness Desktop y pegar la URL del paquete.

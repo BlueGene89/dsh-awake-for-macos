@@ -264,12 +264,17 @@ export function apply(ctx, config = {}) {
         for (const agent of agents.list() ?? []) {
           if (agent === null || agent === undefined) continue
           liveAgents.push(agent)
-          if (agent.status === 'running') runningAgents++
-          try {
-            const inbox = agent.inbox
-            if ((inbox?.nextTurn?.length ?? 0) > 0 || (inbox?.nextStep?.length ?? 0) > 0) queuedAgents++
-          } catch {
-            /* inbox is optional on minimal agent fakes */
+          if (agent.status === 'running') {
+            runningAgents++
+            // Queued messages only mean live work while their agent is actually
+            // running. An idle agent can keep stale inbox entries; counting those
+            // would make the menu bar sweep forever with nothing executing.
+            try {
+              const inbox = agent.inbox
+              if ((inbox?.nextTurn?.length ?? 0) > 0 || (inbox?.nextStep?.length ?? 0) > 0) queuedAgents++
+            } catch {
+              /* inbox is optional on minimal agent fakes */
+            }
           }
         }
       } catch (error) {
