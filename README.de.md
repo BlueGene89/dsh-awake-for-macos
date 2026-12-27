@@ -8,6 +8,12 @@
 
 Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop unter macOS. Es nutzt das integrierte Dienstprogramm `caffeinate`, um den Mac bei Bedarf wach zu halten: immer oder nur während Agenten und Hintergrundaufgaben laufen. Optional dürfen Display und Bildschirmsperre wie gewohnt einschalten, während System und Aufgaben weiterlaufen.
 
+**Drei Highlights: Wach halten · Einstellungen · Menüleiste**
+
+- **Wach halten**: immer aktiv, nur während Aufgaben laufen (inkl. Warteschlangen, Hintergrundjobs und Karenzzeit) oder nach Display-Schlaf und Sperre.
+- **Einstellungen**: Modus, Display-Schlaf-Verhalten, Karenzzeit sowie Menüleisten-Symbol und Sweep-Erinnerungen steuern.
+- **Menüleiste**: Der Wal zeigt den Status auf einen Blick (Leerlauf weiß, Lauf blau mit Sweep, erledigt/ungesehen statisch blau, Bestätigung gold mit Sweep) und öffnet Aufgaben, neuen Chat, Moduswechsel, Neustart oder Beenden.
+
 ## Funktionen
 
 - **Drei Modi**: `Aus`, `Immer aktiv` und `Nur bei Aufgaben`.
@@ -37,7 +43,7 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 ### Variante 1: Release-Paket installieren (empfohlen)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.0/dsh-awake-for-macos-0.9.0.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.1/dsh-awake-for-macos-0.9.1.tgz
 ```
 
 Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.

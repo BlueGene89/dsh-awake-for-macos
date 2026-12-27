@@ -1,8 +1,8 @@
 {
   "name": "dsh-awake-for-macos",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
-  "description": "Keep a Mac awake for DeepSeek Harness: always on or only while tasks run, with optional display sleep. macOS desktop only.",
+  "description": "Keep this Mac awake as needed: always on, only while tasks run (with a grace period), or after display sleep and lock. Tune modes, grace, and menu-bar reminders in Settings. The menu-bar whale shows idle white, blue sweep while running, solid blue for completed-unread, gold sweep for confirmation, and opens tasks, a new chat, restart, or quit.",
   "author": "BlueGene89",
   "license": "MIT",
   "repository": {

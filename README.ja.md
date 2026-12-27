@@ -8,6 +8,12 @@
 
 Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop 向けのスリープ防止プラグインです。macOS 標準の `caffeinate` を使い、必要なときに Mac を起きたままにします。常時オン、またはエージェントやバックグラウンドジョブの実行中だけにするかを選べ、ディスプレイが消灯・ロックされた後も実行を続けるオプションもあります。
 
+**3 つの特長：常時オン · 設定 · メニューバー**
+
+- **常時オン**：常時オン、タスク実行中のみ（待機メッセージ・バックグラウンドジョブ・猶予時間を含む）、またはディスプレイ消灯・ロック後も継続。
+- **設定**：設定ページでモード、ディスプレイ消灯ポリシー、猶予時間、メニューバーアイコンとスイープ通知を調整。
+- **メニューバー**：クジラが状態をひと目で表示（待機は白、実行中は青いスイープ、完了確認待ちは静的な青、確認待ちは金色のスイープ）し、タスク確認・新しい会話・モード切替・再起動・終了を実行できます。
+
 ## 機能
 
 - **3 つのモード**：`オフ`、`常時オン`、`タスク実行中のみ`。
@@ -37,7 +43,7 @@ Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/
 ### 方法 1：Release パッケージをインストール（推奨）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.0/dsh-awake-for-macos-0.9.0.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.1/dsh-awake-for-macos-0.9.1.tgz
 ```
 
 DeepSeek Harness Desktop の「プラグイン → プラグインを追加」から上記の URL を貼り付けてもインストールできます。

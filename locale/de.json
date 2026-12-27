@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Awake for macOS",
-    "description": "Verhindert bei Bedarf den Ruhezustand des Macs: aus, immer aktiv oder nur während Agenten und Hintergrundaufgaben laufen. Optional läuft alles weiter, nachdem das Display ausgeschaltet und gesperrt wurde. Steuerung über die Sonne oben rechts, die Einstellungsseite und das Kontomenü mit globalem Neuladen und App-Neustart.",
+    "description": "Hält den Mac bei Bedarf wach: immer aktiv, nur während Aufgaben laufen (mit Karenzzeit) oder nach Display-Schlaf und Sperre. In den Einstellungen lassen sich Modi, Karenzzeit und Menüleisten-Erinnerungen steuern. Der Wal in der Menüleiste zeigt Leerlauf weiß, laufende Aufgaben blau mit Sweep, ungesehene erledigte Aufgaben statisch blau und Bestätigungen gold mit Sweep; er öffnet Aufgaben, neuen Chat, Neustart und Beenden.",
     "detail": "README.de.md"
   }
 }

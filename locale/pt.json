@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Awake for macOS",
-    "description": "Mantém o Mac acordado conforme necessário: desligado, sempre ativo ou apenas enquanto agentes ou tarefas em segundo plano estiverem em execução. Opcionalmente continua funcionando depois que a tela apaga e bloqueia. Controle pelo sol no canto superior direito, pela página de configurações e pelo menu da conta com ações globais de recarregar página e reiniciar o aplicativo.",
+    "description": "Mantém o Mac acordado conforme necessário: sempre ativo, apenas durante tarefas (com carência) ou após a tela apagar e bloquear. Ajuste modos, carência e avisos da barra de menus nas Configurações. A baleia da barra de menus mostra ociosa em branco, azul com passada em execução, azul sólido para tarefa concluída não vista e dourado com passada para confirmação; abre tarefas, nova conversa, reiniciar ou encerrar.",
     "detail": "README.pt.md"
   }
 }

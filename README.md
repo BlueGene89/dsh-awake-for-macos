@@ -8,6 +8,12 @@
 
 Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop（macOS）使用的防休眠插件。它通过系统自带的 `caffeinate`，在需要时让 Mac 保持唤醒：可以一直常开，也可以只在 agent 或后台任务运行时保持唤醒；还可以选择允许屏幕熄灭锁屏后继续运行。
 
+**三大特色：常亮 · 设置 · 菜单栏**
+
+- **常亮**：一直常开、仅任务（含排队消息/后台任务与宽限期），或熄屏锁屏后继续运行。
+- **设置**：在设置页调整模式、熄屏策略、宽限期，以及菜单栏图标和轻扫提醒开关。
+- **菜单栏**：鲸鱼状态一目了然（空闲白、运行蓝闪、完成待查看静态蓝、待确认金闪），并可查看/新建对话、切模式、重启或退出。
+
 ## 功能
 
 - **三档模式**：`关`、`一直常开`、`仅任务`。
@@ -37,7 +43,7 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ### 方式一：安装 Release 包（推荐）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.0/dsh-awake-for-macos-0.9.0.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.1/dsh-awake-for-macos-0.9.1.tgz
 ```
 
 也可以在 DeepSeek Harness Desktop 中打开「插件 → 添加插件」，粘贴上面的压缩包地址。
