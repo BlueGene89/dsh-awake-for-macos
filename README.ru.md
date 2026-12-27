@@ -43,7 +43,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 ### Вариант 1: установить пакет из Release (рекомендуется)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.3/dsh-awake-for-macos-0.9.3.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz
 ```
 
 Также можно открыть **Plugins → Add plugin** в DeepSeek Harness Desktop и вставить ссылку на пакет.

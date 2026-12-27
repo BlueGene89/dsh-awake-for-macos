@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildMenuTasks, isUnreadState, startMenuBarServer } from '../lib/menubar.js'
+import { buildMenuTasks, buildUnreadTasks, isUnreadState, startMenuBarServer } from '../lib/menubar.js'
 
 test('isUnreadState detects unviewed completions and manual unread marks', () => {
   assert.equal(isUnreadState({ completedTurn: 3, readTurn: 2, manualUnread: false }), true)
@@ -9,6 +9,21 @@ test('isUnreadState detects unviewed completions and manual unread marks', () =>
   assert.equal(isUnreadState({ completedTurn: 0, readTurn: 0 }), false)
   assert.equal(isUnreadState(null), false)
   assert.equal(isUnreadState({ completedTurn: NaN, readTurn: 0 }), false)
+})
+
+test('buildUnreadTasks lists only visible top-level unread sessions', () => {
+  const items = [
+    { sessionId: 'main-1', updatedAt: 30, parentSessionId: 'parent', projections: { values: { title: 'hidden child' } } },
+    { sessionId: 'side-1', updatedAt: 50, origin: 'side', parentSessionId: 'parent', projections: { values: { title: 'side chat' } } },
+    { sessionId: 'sub-1', updatedAt: 40, origin: 'subagent', projections: { values: { title: 'subagent' } } },
+    { sessionId: 'blank-1', blank: true, updatedAt: 60 },
+    { sessionId: 'archived-1', updatedAt: 70, projections: { values: { title: 'archived' } } },
+    { sessionId: 'main-2', updatedAt: 20, projections: { values: { title: { title: '研究任务' } } } },
+    { sessionId: 'main-3', updatedAt: 10, projections: { values: { title: '另一个任务' } } },
+  ]
+  const result = buildUnreadTasks(items, new Set(['main-1', 'side-1', 'sub-1', 'blank-1', 'archived-1', 'main-2', 'main-3']), ['archived-1'])
+  assert.deepEqual(result.map((item) => item.id), ['main-2', 'main-3'])
+  assert.equal(result[0].title, '研究任务')
 })
 
 test('buildMenuTasks lists running sessions, running jobs, and recent sessions', () => {

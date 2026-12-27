@@ -14,6 +14,7 @@ struct MenuState: Codable {
     let attentionAnimation: Bool
     let running: [MenuTask]
     let recent: [MenuTask]
+    let unread: [MenuTask]
     let activeCount: Int
     let attentionCount: Int
     let unreadCount: Int
@@ -78,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let table: [String: (String, String)] = [
             "running": ("正在运行", "Running"),
             "recent": ("最近任务", "Recent tasks"),
+            "unread": ("待查看", "Waiting to view"),
             "task": ("任务", "Task"),
             "job": ("后台任务", "Background job"),
             "untitled": ("未命名任务", "Untitled task"),
@@ -599,6 +601,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if menu.numberOfItems > 0 { menu.addItem(.separator()) }
             addHeader(text("recent"), to: menu)
             for task in state.recent.prefix(5) { addTask(task, to: menu) }
+        }
+        if !state.unread.isEmpty {
+            if menu.numberOfItems > 0 { menu.addItem(.separator()) }
+            addHeader(text("unread"), to: menu)
+            for task in state.unread.prefix(8) { addTask(task, to: menu) }
         }
         if menu.numberOfItems > 0 { menu.addItem(.separator()) }
 
