@@ -35,7 +35,7 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 ## Voraussetzungen
 
 - DeepSeek Harness Desktop unter macOS
-- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- DSH `^0.4.0-rc.1`
 - Nur unter macOS wirksam; Web-Version und andere Plattformen starten kein `caffeinate`
 
 ## Installation
@@ -43,7 +43,7 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 ### Variante 1: Release-Paket installieren (empfohlen)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.2/dsh-awake-for-macos-0.9.2.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.3/dsh-awake-for-macos-0.9.3.tgz
 ```
 
 Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.

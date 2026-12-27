@@ -35,7 +35,7 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ## 系统要求
 
 - macOS 桌面版 DeepSeek Harness（DSH）
-- DSH `>= 0.3.0-rc.4 < 0.4.0-0`
+- DSH `^0.4.0-rc.1`
 - 仅 macOS 生效；其他平台或 Web 版不会启动 `caffeinate`
 
 ## 安装
@@ -43,7 +43,7 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ### 方式一：安装 Release 包（推荐）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.2/dsh-awake-for-macos-0.9.2.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.3/dsh-awake-for-macos-0.9.3.tgz
 ```
 
 也可以在 DeepSeek Harness Desktop 中打开「插件 → 添加插件」，粘贴上面的压缩包地址。
