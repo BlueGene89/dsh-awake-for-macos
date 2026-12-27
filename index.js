@@ -239,6 +239,7 @@ export function apply(ctx, config = {}) {
   let pendingAttention = 0
   let latestAttentionCount = 0
   const unreadSessions = new Set()
+  const knownReadStates = new Map()
 
   function refreshConfig() {
     controller.setConfig({
@@ -743,10 +744,28 @@ export function apply(ctx, config = {}) {
     return promise
   }
 
-  function recordSessionReadState(readState) {
+  function recordSessionReadState(readState, baseline = false) {
     if (!readState || typeof readState.sessionId !== 'string') return
-    if (isUnreadState(readState)) unreadSessions.add(readState.sessionId)
-    else unreadSessions.delete(readState.sessionId)
+    const id = readState.sessionId
+    const previous = knownReadStates.get(id)
+    knownReadStates.set(id, {
+      completedTurn: readState.completedTurn,
+      manualUnread: readState.manualUnread === true,
+    })
+    if (!isUnreadState(readState)) {
+      unreadSessions.delete(id)
+      return
+    }
+    // Existing unread history is the user's inbox, not a new completion signal.
+    // Only count a turn that completes (or a manual unread mark) while we watch.
+    if (baseline) return
+    const previousUnread = previous !== undefined
+      && (previous.manualUnread === true
+        || (Number.isFinite(previous.completedTurn) && Number.isFinite(readState.readTurn)
+          && previous.completedTurn > readState.readTurn))
+    const newCompletion = previous === undefined || previous.completedTurn !== readState.completedTurn
+    const newManualMark = previous?.manualUnread !== true && readState.manualUnread === true
+    if (!previousUnread || newCompletion || newManualMark) unreadSessions.add(id)
   }
 
   ctx.effect(() => {
@@ -760,7 +779,8 @@ export function apply(ctx, config = {}) {
             if (closed) break
             if (frame?.type === 'baseline' && Array.isArray(frame.items)) {
               unreadSessions.clear()
-              for (const item of frame.items) recordSessionReadState(item)
+              knownReadStates.clear()
+              for (const item of frame.items) recordSessionReadState(item, true)
             } else if (frame?.type === 'changed') {
               recordSessionReadState(frame.state)
             }
@@ -776,6 +796,7 @@ export function apply(ctx, config = {}) {
       closed = true
       abort.abort()
       unreadSessions.clear()
+      knownReadStates.clear()
     }
   }, 'dsh-awake-for-macos: unread completion tracking')
 
