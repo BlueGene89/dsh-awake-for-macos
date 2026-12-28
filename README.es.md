@@ -11,7 +11,7 @@
 
 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | Español | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Panel de Awake para macOS">
+<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop para macOS. Usa la utilidad integrada `caffeinate` para mantener el Mac despierto cuando hace falta: siempre o solo mientras se ejecutan agentes y trabajos en segundo plano. También puedes permitir que la pantalla se apague y se bloquee mientras el sistema y las tareas siguen activos.
 

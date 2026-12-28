@@ -11,7 +11,7 @@
 
 简体中文 | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS 唤醒面板">
+<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop（macOS）使用的防休眠插件。它通过系统自带的 `caffeinate`，在需要时让 Mac 保持唤醒：可以一直常开，也可以只在 agent 或后台任务运行时保持唤醒；还可以选择允许屏幕熄灭锁屏后继续运行。
 

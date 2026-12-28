@@ -11,7 +11,7 @@
 
 [简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | Русский
 
-<img src="assets/screenshot-1.png" width="420" alt="Панель Awake для macOS">
+<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS — плагин, который не даёт Mac уходить в сон при работе [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop под macOS. Он использует стандартную утилиту `caffeinate`, чтобы поддерживать систему активной при необходимости: всегда или только во время работы агентов и фоновых задач. Можно также разрешить отключение и блокировку дисплея, оставив систему и задачи работающими.
 
