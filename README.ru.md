@@ -1,7 +1,7 @@
 # Awake for macOS
 
 [![npm version](https://img.shields.io/npm/v/dsh-awake-for-macos)](https://www.npmjs.com/package/dsh-awake-for-macos)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-awake-for-macos)](https://www.npmjs.com/package/dsh-awake-for-macos)
+[![Downloads](https://img.shields.io/github/downloads/BlueGene89/dsh-awake-for-macos/total?label=downloads)](https://github.com/BlueGene89/dsh-awake-for-macos/releases)
 [![DSH](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FBlueGene89%2Fdsh-awake-for-macos%2Fmain%2Fpackage.json&query=%24.engines.dsh&label=DSH&color=blue)](https://github.com/BlueGene89/dsh-awake-for-macos)
 [![Release](https://img.shields.io/github/v/release/BlueGene89/dsh-awake-for-macos?label=release)](https://github.com/BlueGene89/dsh-awake-for-macos/releases)
 [![License](https://img.shields.io/github/license/BlueGene89/dsh-awake-for-macos?label=license)](https://github.com/BlueGene89/dsh-awake-for-macos/blob/main/LICENSE)
