@@ -21,6 +21,16 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 - **设置**：在设置页调整模式、熄屏策略、宽限期，以及菜单栏图标和轻扫提醒开关。
 - **菜单栏**：鲸鱼状态一目了然（空闲白、运行蓝闪、完成待查看静态蓝、待确认金闪），并可查看/新建对话、切模式、重启或退出。
 
+## 一键安装（新手推荐）
+
+打开 DeepSeek Harness，复制下面这段话发送给它，让 DeepSeek 自动帮你安装并启用：
+
+```text
+请使用 DeepSeek Harness 的插件管理器，帮我安装并启用插件 dsh-awake-for-macos（Awake for macOS）。优先从 npm 包 dsh-awake-for-macos 安装；如果找不到，请用这个安装包：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz 。装好后确认插件已启用，并告诉我是否需要重启；如果需要我确认权限，请一步步提示我。
+```
+
+如果 DeepSeek 提示需要确认权限、启用插件或重启应用，按它的提示操作即可。
+
 ## 功能
 
 - **三档模式**：`关`、`一直常开`、`仅任务`。

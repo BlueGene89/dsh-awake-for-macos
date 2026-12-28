@@ -21,6 +21,16 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 - **Einstellungen**: Modus, Display-Schlaf-Verhalten, Karenzzeit sowie Menüleisten-Symbol und Sweep-Erinnerungen steuern.
 - **Menüleiste**: Der Wal zeigt den Status auf einen Blick (Leerlauf weiß, Lauf blau mit Sweep, erledigt/ungesehen statisch blau, Bestätigung gold mit Sweep) und öffnet Aufgaben, neuen Chat, Moduswechsel, Neustart oder Beenden.
 
+## Ein-Klick-Installation (für Einsteiger)
+
+Öffne DeepSeek Harness, kopiere die folgende Nachricht in den Chat und lass DeepSeek das Plugin installieren und aktivieren:
+
+```text
+Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
+```
+
+Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivieren oder die App neu zu starten, folge einfach den Hinweisen.
+
 ## Funktionen
 
 - **Drei Modi**: `Aus`, `Immer aktiv` und `Nur bei Aufgaben`.

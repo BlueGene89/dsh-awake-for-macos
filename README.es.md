@@ -21,6 +21,16 @@ Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](ht
 - **Ajustes**: configura el modo, la política de pantalla, el plazo y el icono/avisos de la barra de menús.
 - **Barra de menús**: la ballena muestra el estado de un vistazo (inactiva blanca, azul con barrido en ejecución, azul sólido si terminó sin verse, oro con barrido si espera confirmación) y abre tareas, nuevo chat, cambio de modo, reiniciar o salir.
 
+## Instalación en un clic (para principiantes)
+
+Abre DeepSeek Harness, copia el mensaje de abajo en el chat y deja que DeepSeek instale y active el plugin por ti:
+
+```text
+Usa el gestor de plugins de DeepSeek Harness para instalar y activar el plugin dsh-awake-for-macos (Awake for macOS). Prefiere el paquete npm dsh-awake-for-macos; si no está disponible, usa este paquete de instalación: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz. Confirma que quedó activado y dime si hace falta reiniciar; si necesitas mi aprobación, guíame paso a paso.
+```
+
+Si DeepSeek te pide confirmar permisos, activar el plugin o reiniciar la aplicación, sigue sus indicaciones.
+
 ## Funciones
 
 - **Tres modos**: `Desactivado`, `Siempre activo` y `Solo con tareas`.
