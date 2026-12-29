@@ -26,7 +26,7 @@ Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/
 DeepSeek Harness を開き、下のプロンプトをコピーしてチャットに送るだけで、DeepSeek がプラグインのインストールと有効化を行います：
 
 ```text
-DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
+DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.5/dsh-awake-for-macos-0.9.5.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
 ```
 
 許可の確認、プラグインの有効化、アプリの再起動を求められた場合は、表示される指示に従ってください。
@@ -60,7 +60,7 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 ### 方法 1：Release パッケージをインストール（推奨）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.4/dsh-awake-for-macos-0.9.4.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.5/dsh-awake-for-macos-0.9.5.tgz
 ```
 
 DeepSeek Harness Desktop の「プラグイン → プラグインを追加」から上記の URL を貼り付けてもインストールできます。
