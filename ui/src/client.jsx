@@ -414,7 +414,7 @@ function GlobalAppActions() {
   const describeTasks = (active) => {
     const parts = []
     if ((active?.runningAgents ?? 0) > 0) parts.push(t('app.task.agents', { n: active.runningAgents }))
-    if ((active?.queuedAgents ?? 0) > 0) parts.push(t('app.task.queued', { n: active.queuedAgents }))
+    if ((active?.queuedMessages ?? 0) > 0) parts.push(t('app.task.queued', { n: active.queuedMessages }))
     if ((active?.liveJobs ?? 0) > 0) parts.push(t('app.task.jobs', { n: active.liveJobs }))
     return parts.join(t('app.listSep'))
   }

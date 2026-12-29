@@ -2,6 +2,6 @@
   "meta": {
     "title": "Awake for macOS",
     "description": "Mantiene el Mac despierto según sea necesario: siempre activo, solo mientras hay tareas (con plazo de gracia) o tras apagarse y bloquearse la pantalla. Ajusta modos, plazo y avisos de la barra de menús en Ajustes. La ballena de la barra de menús muestra inactivo en blanco, azul con barrido mientras ejecuta, azul sólido para una tarea terminada sin ver y oro con barrido para confirmar; abre tareas, nuevo chat, reiniciar o salir.",
-    "detail": "README.es.md"
+    "detail": "docs/i18n/README.es.md"
   }
 }

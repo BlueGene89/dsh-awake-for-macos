@@ -53,7 +53,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         while i + 1 < args.count {
             switch args[i] {
             case "--port": port = Int(args[i + 1]) ?? 0
-            case "--token": token = args[i + 1]
             case "--icon": iconPath = args[i + 1]
             case "--gold": goldPath = args[i + 1]
             case "--blue": bluePath = args[i + 1]

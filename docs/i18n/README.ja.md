@@ -9,9 +9,9 @@
 
 **太陽ひとつで、DeepSeek Harness のタスクを安心して走らせ続ける。**
 
-[简体中文](README.md) | [English](README.en.md) | 日本語 | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+[简体中文](../../README.md) | [English](README.en.md) | 日本語 | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop 向けのスリープ防止プラグインです。macOS 標準の `caffeinate` を使い、必要なときに Mac を起きたままにします。常時オン、またはエージェントやバックグラウンドジョブの実行中だけにするかを選べ、ディスプレイが消灯・ロックされた後も実行を続けるオプションもあります。
 
@@ -26,7 +26,7 @@ Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/
 DeepSeek Harness を開き、下のプロンプトをコピーしてチャットに送るだけで、DeepSeek がプラグインのインストールと有効化を行います：
 
 ```text
-DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
+DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
 ```
 
 許可の確認、プラグインの有効化、アプリの再起動を求められた場合は、表示される指示に従ってください。
@@ -47,7 +47,7 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 
 | 設定ページ | アカウントメニューのグローバル操作 |
 | --- | --- |
-| ![設定ページ](assets/screenshot-2.png) | ![グローバル操作](assets/screenshot-3.png) |
+| ![設定ページ](../../assets/screenshot-2.png) | ![グローバル操作](../../assets/screenshot-3.png) |
 
 ## 動作環境
 
@@ -60,7 +60,7 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 ### 方法 1：Release パッケージをインストール（推奨）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 DeepSeek Harness Desktop の「プラグイン → プラグインを追加」から上記の URL を貼り付けてもインストールできます。
@@ -112,7 +112,7 @@ macOS のメニューバーに DSH のクジラのロゴが表示されます。
 
 メニューバーのクジラには 4 つの状態があります：**アイドル**時は既定の単色（暗いメニューバーでは白）。**タスク実行中**は DeepSeek のブランドブルー（`#4D6BFE`、DeepSeek モバイルアプリのクジラの青）になり光が繰り返し優しくスイープします。**タスクが完了して確認待ち**のときは静的な青のまま、スイープしません。**確認や承認待ち**のときは暖かい金色になり同じスイープを再生します（金色が優先）。すべてのタスクが終わって確認済みになると単色に戻ります。macOS の「視差効果を減らす」が有効な場合は静的な色のみ表示します。`Settings → Stay awake → Menu bar → Continuous light-sweep reminder` でスイープをオフにできます（静的な青／金色は残ります）。
 
-![メニューバーの状態：アイドルの単色、実行中の青いスイープ、完了確認待ちの静的な青、確認待ちの金色スイープ](assets/menu-bar-attention.png)
+![メニューバーの状態：アイドルの単色、実行中の青いスイープ、完了確認待ちの静的な青、確認待ちの金色スイープ](../../assets/menu-bar-attention.png)
 
 ## 設定
 
@@ -158,4 +158,4 @@ npm run check
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

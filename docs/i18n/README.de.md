@@ -9,9 +9,9 @@
 
 **Eine Sonne, damit DeepSeek-Harness-Aufgaben in Ruhe zu Ende laufen.**
 
-[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+[简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop unter macOS. Es nutzt das integrierte Dienstprogramm `caffeinate`, um den Mac bei Bedarf wach zu halten: immer oder nur während Agenten und Hintergrundaufgaben laufen. Optional dürfen Display und Bildschirmsperre wie gewohnt einschalten, während System und Aufgaben weiterlaufen.
 
@@ -26,7 +26,7 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 Öffne DeepSeek Harness, kopiere die folgende Nachricht in den Chat und lass DeepSeek das Plugin installieren und aktivieren:
 
 ```text
-Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
+Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
 ```
 
 Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivieren oder die App neu zu starten, folge einfach den Hinweisen.
@@ -47,7 +47,7 @@ Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivier
 
 | Einstellungsseite | Globale Aktionen im Kontomenü |
 | --- | --- |
-| ![Einstellungsseite](assets/screenshot-2.png) | ![Globale Aktionen](assets/screenshot-3.png) |
+| ![Einstellungsseite](../../assets/screenshot-2.png) | ![Globale Aktionen](../../assets/screenshot-3.png) |
 
 ## Voraussetzungen
 
@@ -60,7 +60,7 @@ Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivier
 ### Variante 1: Release-Paket installieren (empfohlen)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.
@@ -112,7 +112,7 @@ Unter `Settings → Stay awake → Menu bar` lässt sich **Show DSH icon in the 
 
 Der Wal in der Menüleiste kennt vier Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler Menüleiste); **während eine Aufgabe läuft** wird er DeepSeek-Blau (`#4D6BFE`, das Blau des Wals in der DeepSeek-App) mit wiederholtem, weichem Licht-Sweep; **wenn eine Aufgabe fertig ist und auf Ihre Ansicht wartet**, bleibt er statisch blau ohne Sweep; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold mit demselben Sweep (Gold hat Vorrang vor Blau). Nach Ende und Ansicht aller Aufgaben wird der Wal wieder einfarbig. Ist „Bewegung reduzieren“ in macOS aktiv, erscheint nur die statische Farbe. Unter `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` lässt sich der Sweep ausschalten; die statischen Blau-/Goldfarben bleiben.
 
-![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep, statisches Blau für erledigte Aufgaben, goldener Bestätigungs-Sweep](assets/menu-bar-attention.png)
+![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep, statisches Blau für erledigte Aufgaben, goldener Bestätigungs-Sweep](../../assets/menu-bar-attention.png)
 
 ## Konfiguration
 
@@ -158,4 +158,4 @@ Verzeichnisstruktur:
 
 ## Lizenz
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

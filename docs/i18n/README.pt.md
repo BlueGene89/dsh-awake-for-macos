@@ -9,9 +9,9 @@
 
 **Um sol para que as tarefas do DeepSeek Harness continuem até o fim enquanto você se afasta.**
 
-[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | Português | [Русский](README.ru.md)
+[简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | Português | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS é um plugin para evitar a suspensão no [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop no macOS. Ele usa o utilitário nativo `caffeinate` para manter o Mac acordado quando necessário: sempre ou apenas enquanto agentes e tarefas em segundo plano estiverem em execução. Também é possível permitir que a tela apague e bloqueie enquanto o sistema e as tarefas continuam ativos.
 
@@ -26,7 +26,7 @@ Awake for macOS é um plugin para evitar a suspensão no [DeepSeek Harness](http
 Abra o DeepSeek Harness, copie a mensagem abaixo no chat e deixe o DeepSeek instalar e ativar o plugin para você:
 
 ```text
-Use o gerenciador de plugins do DeepSeek Harness para instalar e ativar o plugin dsh-awake-for-macos (Awake for macOS). Prefira o pacote npm dsh-awake-for-macos; se não estiver disponível, use este pacote de instalação: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz. Confirme que ele ficou ativo e diga se é necessário reiniciar; se precisar da minha aprovação, oriente-me passo a passo.
+Use o gerenciador de plugins do DeepSeek Harness para instalar e ativar o plugin dsh-awake-for-macos (Awake for macOS). Prefira o pacote npm dsh-awake-for-macos; se não estiver disponível, use este pacote de instalação: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Confirme que ele ficou ativo e diga se é necessário reiniciar; se precisar da minha aprovação, oriente-me passo a passo.
 ```
 
 Se o DeepSeek pedir para confirmar permissões, ativar o plugin ou reiniciar o aplicativo, siga as instruções na tela.
@@ -47,7 +47,7 @@ Se o DeepSeek pedir para confirmar permissões, ativar o plugin ou reiniciar o a
 
 | Página de configurações | Ações globais no menu da conta |
 | --- | --- |
-| ![Página de configurações](assets/screenshot-2.png) | ![Ações globais](assets/screenshot-3.png) |
+| ![Página de configurações](../../assets/screenshot-2.png) | ![Ações globais](../../assets/screenshot-3.png) |
 
 ## Requisitos
 
@@ -60,7 +60,7 @@ Se o DeepSeek pedir para confirmar permissões, ativar o plugin ou reiniciar o a
 ### Opção 1: instalar o pacote da Release (recomendado)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 Também é possível abrir **Plugins → Add plugin** no DeepSeek Harness Desktop e colar a URL do pacote.
@@ -112,7 +112,7 @@ Desative **Show DSH icon in the menu bar** em `Settings → Stay awake → Menu 
 
 A baleia da barra de menus tem quatro estados: **ociosa** usa o ícone monocromático padrão (branco em barra escura); **enquanto uma tarefa está em execução** fica azul da marca DeepSeek (`#4D6BFE`, o azul da baleia do aplicativo móvel DeepSeek) com passadas de luz suaves repetidas; **quando uma tarefa termina e aguarda sua visualização**, permanece azul sólido sem passada; **enquanto espera sua confirmação ou aprovação** fica dourada quente com a mesma passada (o dourado tem prioridade sobre o azul). Volta ao monocromático quando todas as tarefas terminam e são visualizadas. Com «Reduzir movimento» ativado no macOS, apenas a cor estática é exibida. Desative a passada em `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; as cores azul/dourada estáticas continuam.
 
-![Estados da barra de menus: ociosa monocromática, passada azul em execução, azul sólido concluído aguardando visualização e passada dourada de atenção](assets/menu-bar-attention.png)
+![Estados da barra de menus: ociosa monocromática, passada azul em execução, azul sólido concluído aguardando visualização e passada dourada de atenção](../../assets/menu-bar-attention.png)
 
 ## Configuração
 
@@ -158,4 +158,4 @@ Estrutura do repositório:
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

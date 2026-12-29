@@ -9,9 +9,9 @@
 
 **Одно солнце — и задачи DeepSeek Harness спокойно доходят до конца.**
 
-[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | Русский
+[简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | Русский
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS — плагин, который не даёт Mac уходить в сон при работе [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop под macOS. Он использует стандартную утилиту `caffeinate`, чтобы поддерживать систему активной при необходимости: всегда или только во время работы агентов и фоновых задач. Можно также разрешить отключение и блокировку дисплея, оставив систему и задачи работающими.
 
@@ -26,7 +26,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 Открой DeepSeek Harness, скопируй сообщение ниже в чат — DeepSeek сам установит и включит плагин:
 
 ```text
-Установи и включи плагин dsh-awake-for-macos (Awake for macOS) через менеджер плагинов DeepSeek Harness. Используй npm-пакет dsh-awake-for-macos; если он недоступен, скачай установочный пакет: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz. Подтверди, что плагин включён, и напиши, нужна ли перезагрузка; если требуется моё подтверждение, веди меня по шагам.
+Установи и включи плагин dsh-awake-for-macos (Awake for macOS) через менеджер плагинов DeepSeek Harness. Используй npm-пакет dsh-awake-for-macos; если он недоступен, скачай установочный пакет: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Подтверди, что плагин включён, и напиши, нужна ли перезагрузка; если требуется моё подтверждение, веди меня по шагам.
 ```
 
 Если DeepSeek попросит подтвердить разрешения, включить плагин или перезапустить приложение, просто следуй его подсказкам.
@@ -47,7 +47,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 
 | Страница настроек | Глобальные действия в меню учётной записи |
 | --- | --- |
-| ![Страница настроек](assets/screenshot-2.png) | ![Глобальные действия](assets/screenshot-3.png) |
+| ![Страница настроек](../../assets/screenshot-2.png) | ![Глобальные действия](../../assets/screenshot-3.png) |
 
 ## Требования
 
@@ -60,7 +60,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 ### Вариант 1: установить пакет из Release (рекомендуется)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 Также можно открыть **Plugins → Add plugin** в DeepSeek Harness Desktop и вставить ссылку на пакет.
@@ -112,7 +112,7 @@ dsh plugin --profile desktop add link:/абсолютный/путь/dsh-awake-f
 
 У кита в строке меню четыре состояния: **простой** — обычный монохромный значок (белый на тёмной строке меню); **при выполнении задачи** — фирменный синий DeepSeek (`#4D6BFE`, цвет кита в мобильном приложении DeepSeek) с повторяющимся мягким световым бликом; **когда задача завершена и ждёт вашего просмотра** — сплошной синий без блика; **при ожидании вашего подтверждения или разрешения** — тёплое золото с тем же бликом (золото важнее синего). Когда все задачи завершены и просмотрены, значок снова становится монохромным. Если в macOS включено «Уменьшение движения», показываются только статичные цвета. Отключить блик можно в `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; статичные синий/золотой цвета остаются.
 
-![Состояния в строке меню: монохромный простой, синий блик при выполнении, сплошной синий для завершённых задач, золотой блик ожидания подтверждения](assets/menu-bar-attention.png)
+![Состояния в строке меню: монохромный простой, синий блик при выполнении, сплошной синий для завершённых задач, золотой блик ожидания подтверждения](../../assets/menu-bar-attention.png)
 
 ## Настройки
 
@@ -158,4 +158,4 @@ npm run check
 
 ## Лицензия
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

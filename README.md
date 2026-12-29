@@ -9,7 +9,7 @@
 
 **一个太阳，让 DeepSeek Harness 的任务安心跑完。**
 
-简体中文 | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+简体中文 | [English](docs/i18n/README.en.md) | [日本語](docs/i18n/README.ja.md) | [Deutsch](docs/i18n/README.de.md) | [Español](docs/i18n/README.es.md) | [Français](docs/i18n/README.fr.md) | [Português](docs/i18n/README.pt.md) | [Русский](docs/i18n/README.ru.md)
 
 <img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
@@ -26,7 +26,7 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 打开 DeepSeek Harness，复制下面这段话发送给它，让 DeepSeek 自动帮你安装并启用：
 
 ```text
-请使用 DeepSeek Harness 的插件管理器，帮我安装并启用插件 dsh-awake-for-macos（Awake for macOS）。优先从 npm 包 dsh-awake-for-macos 安装；如果找不到，请用这个安装包：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz 。装好后确认插件已启用，并告诉我是否需要重启；如果需要我确认权限，请一步步提示我。
+请使用 DeepSeek Harness 的插件管理器，帮我安装并启用插件 dsh-awake-for-macos（Awake for macOS）。优先从 npm 包 dsh-awake-for-macos 安装；如果找不到，请用这个安装包：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz 。装好后确认插件已启用，并告诉我是否需要重启；如果需要我确认权限，请一步步提示我。
 ```
 
 如果 DeepSeek 提示需要确认权限、启用插件或重启应用，按它的提示操作即可。
@@ -60,7 +60,7 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ### 方式一：安装 Release 包（推荐）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 也可以在 DeepSeek Harness Desktop 中打开「插件 → 添加插件」，粘贴上面的压缩包地址。

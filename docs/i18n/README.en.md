@@ -9,9 +9,9 @@
 
 **One sun to keep DeepSeek Harness tasks running while you step away.**
 
-[简体中文](README.md) | English | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+[简体中文](../../README.md) | English | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS is a sleep-prevention plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop on macOS. It uses the built-in `caffeinate` utility to keep the Mac awake when needed: always, or only while agents and background jobs are running. You can also let the display sleep and lock while keeping the system and tasks running.
 
@@ -26,7 +26,7 @@ Awake for macOS is a sleep-prevention plugin for [DeepSeek Harness](https://gith
 Open DeepSeek Harness, copy the prompt below into the chat, and let DeepSeek install and enable the plugin for you:
 
 ```text
-Please use the DeepSeek Harness plugin manager to install and enable the plugin dsh-awake-for-macos (Awake for macOS). Prefer the npm package dsh-awake-for-macos; if it is unavailable, use this install package: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz. Confirm that the plugin is enabled and tell me whether a restart is needed; if you need my approval, guide me step by step.
+Please use the DeepSeek Harness plugin manager to install and enable the plugin dsh-awake-for-macos (Awake for macOS). Prefer the npm package dsh-awake-for-macos; if it is unavailable, use this install package: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Confirm that the plugin is enabled and tell me whether a restart is needed; if you need my approval, guide me step by step.
 ```
 
 If DeepSeek asks you to approve permissions, enable the plugin, or restart the app, follow its prompts.
@@ -47,7 +47,7 @@ If DeepSeek asks you to approve permissions, enable the plugin, or restart the a
 
 | Settings page | Global account-menu actions |
 | --- | --- |
-| ![Settings page](assets/screenshot-2.png) | ![Global actions](assets/screenshot-3.png) |
+| ![Settings page](../../assets/screenshot-2.png) | ![Global actions](../../assets/screenshot-3.png) |
 
 ## Requirements
 
@@ -60,7 +60,7 @@ If DeepSeek asks you to approve permissions, enable the plugin, or restart the a
 ### Option 1: Install the Release tarball (recommended)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 Or open **Plugins → Add plugin** in DeepSeek Harness Desktop and paste the tarball URL.
@@ -112,7 +112,7 @@ Turn off **Show DSH icon in the menu bar** under `Settings → Stay awake → Me
 
 The menu-bar whale has four states: **idle** is the default monochrome icon (white on a dark menu bar); **while a task is running** it turns DeepSeek brand blue (`#4D6BFE`, the blue of the DeepSeek mobile app whale) with a repeating soft sweep; **when a task finishes and waits for you to view it**, it stays solid blue with no sweep; **while waiting for your confirmation or approval** it turns warm gold with the same sweep (gold takes priority over blue). The icon returns to monochrome once all tasks have finished and been viewed. With macOS Reduce Motion enabled, only the static color is shown. Turn off the sweep under `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; the static blue/gold colors remain.
 
-![Menu-bar states: monochrome idle, DeepSeek-blue running sweep, and gold attention sweep](assets/menu-bar-attention.png)
+![Menu-bar states: monochrome idle, DeepSeek-blue running sweep, and gold attention sweep](../../assets/menu-bar-attention.png)
 
 ## Configuration
 
@@ -158,4 +158,4 @@ Repository layout:
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

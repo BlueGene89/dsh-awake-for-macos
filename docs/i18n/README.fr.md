@@ -9,9 +9,9 @@
 
 **Un soleil pour que les tâches de DeepSeek Harness aillent au bout sans s’interrompre.**
 
-[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | Français | [Português](README.pt.md) | [Русский](README.ru.md)
+[简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | Français | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS est un plugin anti-veille pour [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop sur macOS. Il utilise l’utilitaire intégré `caffeinate` pour garder le Mac éveillé au besoin : toujours, ou seulement pendant l’exécution d’agents et de tâches en arrière-plan. Vous pouvez aussi autoriser l’extinction et le verrouillage de l’écran tout en laissant le système et les tâches continuer.
 
@@ -26,7 +26,7 @@ Awake for macOS est un plugin anti-veille pour [DeepSeek Harness](https://github
 Ouvre DeepSeek Harness, copie le message ci-dessous dans le chat et laisse DeepSeek installer et activer le plugin pour toi :
 
 ```text
-Utilise le gestionnaire de plugins de DeepSeek Harness pour installer et activer le plugin dsh-awake-for-macos (Awake for macOS). Privilégie le paquet npm dsh-awake-for-macos ; s’il n’est pas disponible, utilise ce paquet d’installation : https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz. Vérifie qu’il est activé et dis-moi si un redémarrage est nécessaire ; si tu as besoin de mon accord, guide-moi étape par étape.
+Utilise le gestionnaire de plugins de DeepSeek Harness pour installer et activer le plugin dsh-awake-for-macos (Awake for macOS). Privilégie le paquet npm dsh-awake-for-macos ; s’il n’est pas disponible, utilise ce paquet d’installation : https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Vérifie qu’il est activé et dis-moi si un redémarrage est nécessaire ; si tu as besoin de mon accord, guide-moi étape par étape.
 ```
 
 Si DeepSeek te demande de confirmer des autorisations, d’activer le plugin ou de redémarrer l’application, suis simplement ses indications.
@@ -47,7 +47,7 @@ Si DeepSeek te demande de confirmer des autorisations, d’activer le plugin ou 
 
 | Page de réglages | Actions globales du menu du compte |
 | --- | --- |
-| ![Page de réglages](assets/screenshot-2.png) | ![Actions globales](assets/screenshot-3.png) |
+| ![Page de réglages](../../assets/screenshot-2.png) | ![Actions globales](../../assets/screenshot-3.png) |
 
 ## Configuration requise
 
@@ -60,7 +60,7 @@ Si DeepSeek te demande de confirmer des autorisations, d’activer le plugin ou 
 ### Option 1 : installer le paquet de la Release (recommandé)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.6/dsh-awake-for-macos-0.9.6.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
 ```
 
 Vous pouvez aussi ouvrir **Plugins → Add plugin** dans DeepSeek Harness Desktop et coller l’URL du paquet.
@@ -112,7 +112,7 @@ Désactivez **Show DSH icon in the menu bar** dans `Settings → Stay awake → 
 
 La baleine de la barre des menus a quatre états : **au repos**, elle utilise l’icône monochrome par défaut (blanche sur une barre sombre) ; **pendant qu’une tâche s’exécute**, elle devient bleu de marque DeepSeek (`#4D6BFE`, le bleu de la baleine de l’application mobile DeepSeek) avec un balayage lumineux doux répété ; **quand une tâche est terminée et attend votre consultation**, elle reste bleu uni sans balayage ; **pendant l’attente de votre confirmation ou autorisation**, elle devient or chaud avec le même balayage (l’or est prioritaire sur le bleu). Elle redevient monochrome une fois toutes les tâches terminées et consultées. Avec « Réduire les animations » activé dans macOS, seule la couleur statique est affichée. Désactivez le balayage dans `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` ; les couleurs bleu/or statiques restent.
 
-![États de la barre des menus : repos monochrome, balayage bleu en exécution, bleu uni terminé à consulter et balayage or en attente de confirmation](assets/menu-bar-attention.png)
+![États de la barre des menus : repos monochrome, balayage bleu en exécution, bleu uni terminé à consulter et balayage or en attente de confirmation](../../assets/menu-bar-attention.png)
 
 ## Configuration
 
@@ -158,4 +158,4 @@ Structure du dépôt :
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

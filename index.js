@@ -229,8 +229,9 @@ export function apply(ctx, config = {}) {
   const menuWhiteIcon = path.join(pluginRoot, 'native', 'dsh-white.png')
   const menuDarkIcon = path.join(pluginRoot, 'native', 'dsh-dark.png')
   const menuBarAvailable = process.platform === 'darwin' && desktopTarget !== null && existsSync(menuBinary)
-  let latestActivity = { runningAgents: 0, liveJobs: 0, queuedAgents: 0 }
+  let latestActivity = { runningAgents: 0, liveJobs: 0, queuedMessages: 0 }
   let latestRunningJobs = []
+  let lastMenuItems = []
   let pendingMenuCommands = []
   let menuServer = null
   let menuHelper = null
@@ -254,7 +255,7 @@ export function apply(ctx, config = {}) {
    */
   function countActivity() {
     let runningAgents = 0
-    let queuedAgents = 0
+    let queuedMessages = 0
     const liveAgents = []
     const runningJobs = []
     const agents = getService(ctx, 'agents')
@@ -270,7 +271,9 @@ export function apply(ctx, config = {}) {
             // would make the menu bar sweep forever with nothing executing.
             try {
               const inbox = agent.inbox
-              if ((inbox?.nextTurn?.length ?? 0) > 0 || (inbox?.nextStep?.length ?? 0) > 0) queuedAgents++
+              const nextTurn = Array.isArray(inbox?.nextTurn) ? inbox.nextTurn.length : 0
+              const nextStep = Array.isArray(inbox?.nextStep) ? inbox.nextStep.length : 0
+              queuedMessages += nextTurn + nextStep
             } catch {
               /* inbox is optional on minimal agent fakes */
             }
@@ -315,7 +318,7 @@ export function apply(ctx, config = {}) {
       }
     }
     latestRunningJobs = runningJobs
-    return { runningAgents, liveJobs, queuedAgents }
+    return { runningAgents, liveJobs, queuedMessages }
   }
 
   function resync() {
@@ -342,7 +345,7 @@ export function apply(ctx, config = {}) {
     const editable = canPersist()
     return {
       ...controller.snapshot(),
-      queuedAgents: latestActivity.queuedAgents,
+      queuedMessages: latestActivity.queuedMessages,
       desktopActions: desktopTarget !== null,
       menuBarAvailable,
       showInMenuBar: readLive(rawConfig.showInMenuBar, true) !== false,
@@ -399,7 +402,7 @@ export function apply(ctx, config = {}) {
     const activity = countActivity()
     latestActivity = activity
     controller.setActivity(activity)
-    const activeCount = activity.runningAgents + activity.queuedAgents + activity.liveJobs
+    const activeCount = activity.runningAgents + activity.queuedMessages + activity.liveJobs
     if (confirmed !== true && activeCount > 0) {
       throw actionError('active-tasks', 409, { error: 'active-tasks', active: activity })
     }
@@ -436,15 +439,17 @@ export function apply(ctx, config = {}) {
     if (sessions !== undefined && typeof sessions.list === 'function') {
       try {
         const value = await sessions.list({}, AbortSignal.timeout(3000))
-        items = Array.isArray(value?.items) ? value.items : []
+        const nextItems = Array.isArray(value?.items) ? value.items : []
+        lastMenuItems = nextItems
+        items = nextItems
       } catch (error) {
+        items = lastMenuItems
         warn(`menu bar session list failed: ${errorMessage(error)}`)
       }
     }
     const activity = countActivity()
     latestActivity = activity
     controller.setActivity(activity)
-    const tasks = buildMenuTasks(items, latestRunningJobs, 5)
     let archivedSessionIds = []
     const workspaces = getService(ctx, 'workspaceRegistry')
     try {
@@ -453,6 +458,7 @@ export function apply(ctx, config = {}) {
     } catch {
       /* archived set is optional for menu reminders */
     }
+    const tasks = buildMenuTasks(items, latestRunningJobs, 5, archivedSessionIds)
     const unreadTasks = buildUnreadTasks(items, unreadSessions, archivedSessionIds, 8)
     return {
       mode: normalizeMode(readLive(rawConfig.mode, 'off')),
@@ -461,7 +467,7 @@ export function apply(ctx, config = {}) {
       running: tasks.running,
       recent: tasks.recent,
       unread: unreadTasks,
-      activeCount: activity.runningAgents + activity.queuedAgents + activity.liveJobs,
+      activeCount: activity.runningAgents + activity.queuedMessages + activity.liveJobs,
       attentionCount: latestAttentionCount,
       unreadCount: unreadTasks.length,
     }
@@ -771,20 +777,39 @@ export function apply(ctx, config = {}) {
     const status = getService(ctx, 'sessionStatus')
     if (status !== undefined && typeof status.follow === 'function') {
       void (async () => {
-        try {
-          for await (const frame of status.follow(abort.signal)) {
-            if (closed) break
-            if (frame?.type === 'baseline' && Array.isArray(frame.items)) {
-              unreadSessions.clear()
-              for (const item of frame.items) recordSessionReadState(item)
-            } else if (frame?.type === 'changed') {
-              recordSessionReadState(frame.state)
+        let delay = 1000
+        const wait = (ms) => new Promise((resolve) => {
+          const done = () => {
+            clearTimeout(timer)
+            abort.signal.removeEventListener('abort', done)
+            resolve()
+          }
+          const timer = setTimeout(done, ms)
+          abort.signal.addEventListener('abort', done, { once: true })
+        })
+        while (!closed && !abort.signal.aborted) {
+          try {
+            for await (const frame of status.follow(abort.signal)) {
+              if (closed) break
+              if (frame?.type === 'baseline' && Array.isArray(frame.items)) {
+                delay = 1000
+                unreadSessions.clear()
+                for (const item of frame.items) recordSessionReadState(item)
+              } else if (frame?.type === 'changed') {
+                recordSessionReadState(frame.state)
+              }
+            }
+            if (!closed && !abort.signal.aborted) {
+              warn('session read-state stream ended; reconnecting')
+            }
+          } catch (error) {
+            if (!closed && !abort.signal.aborted) {
+              warn(`session read-state stream failed: ${errorMessage(error)}`)
             }
           }
-        } catch (error) {
-          if (!closed && !abort.signal.aborted) {
-            warn(`session read-state stream failed: ${errorMessage(error)}`)
-          }
+          if (closed || abort.signal.aborted) break
+          await wait(delay)
+          delay = Math.min(delay * 2, 30000)
         }
       })()
     }
