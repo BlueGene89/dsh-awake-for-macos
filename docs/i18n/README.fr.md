@@ -19,14 +19,14 @@ Awake for macOS est un plugin anti-veille pour [DeepSeek Harness](https://github
 
 - **Rester éveillé** : toujours actif, uniquement pendant les tâches (messages en attente, tâches de fond et délai de grâce), ou après extinction et verrouillage de l’écran.
 - **Paramètres** : réglez le mode, la politique d’extinction de l’écran, le délai, l’icône et les rappels de la barre des menus.
-- **Barre des menus** : la baleine montre l’état d’un coup d’œil (inactive monochrome ; en exécution, bleu avec balayage et pastille d’anneau ; terminée non consultée, bleu uni avec pastille de coche ; en attente de confirmation, or avec balayage et pastille d’exclamation ; les couleurs s’adaptent aux barres claires et sombres) et ouvre les tâches, une nouvelle conversation, le changement de mode, le redémarrage ou la fermeture.
+- **Barre des menus** : la baleine montre l’état d’un coup d’œil (inactive monochrome ; en exécution, bleu avec balayage ; terminée non consultée, bleu uni ; en attente de confirmation, or avec balayage ; les couleurs s’adaptent aux barres claires et sombres) et ouvre les tâches, une nouvelle conversation, le changement de mode, le redémarrage ou la fermeture.
 
 ## Installation en un clic (pour débutants)
 
 Ouvre DeepSeek Harness, copie le message ci-dessous dans le chat et laisse DeepSeek installer et activer le plugin pour toi :
 
 ```text
-Utilise le gestionnaire de plugins de DeepSeek Harness pour installer et activer le plugin dsh-awake-for-macos (Awake for macOS). Privilégie le paquet npm dsh-awake-for-macos ; s’il n’est pas disponible, utilise ce paquet d’installation : https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz. Vérifie qu’il est activé et dis-moi si un redémarrage est nécessaire ; si tu as besoin de mon accord, guide-moi étape par étape.
+Utilise le gestionnaire de plugins de DeepSeek Harness pour installer et activer le plugin dsh-awake-for-macos (Awake for macOS). Privilégie le paquet npm dsh-awake-for-macos ; s’il n’est pas disponible, utilise ce paquet d’installation : https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz. Vérifie qu’il est activé et dis-moi si un redémarrage est nécessaire ; si tu as besoin de mon accord, guide-moi étape par étape.
 ```
 
 Si DeepSeek te demande de confirmer des autorisations, d’activer le plugin ou de redémarrer l’application, suis simplement ses indications.
@@ -61,7 +61,7 @@ Si DeepSeek te demande de confirmer des autorisations, d’activer le plugin ou 
 ### Option 1 : installer le paquet de la Release (recommandé)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz
 ```
 
 Vous pouvez aussi ouvrir **Plugins → Add plugin** dans DeepSeek Harness Desktop et coller l’URL du paquet.
@@ -111,9 +111,9 @@ Le logo officiel DSH (baleine) apparaît dans la barre des menus de macOS. Cliqu
 
 Désactivez **Show DSH icon in the menu bar** dans `Settings → Stay awake → Menu bar`.
 
-La baleine de la barre des menus a quatre états : **au repos**, elle utilise l’icône monochrome par défaut (blanche sur une barre sombre, sombre sur une barre claire) ; **pendant qu’une tâche s’exécute**, elle devient bleue (bleu de marque DeepSeek `#4D6BFE` sur barre claire, éclairci en `#7C94FF` sur barre sombre) avec un balayage lumineux doux répété et une pastille d’**anneau ouvert** ; **quand une tâche est terminée et attend votre consultation**, elle reste bleu uni sans balayage avec une pastille de **coche** ; **pendant l’attente de votre confirmation ou autorisation**, elle devient or chaud (`#B45309` sur barre claire, `#FACD68` sur barre sombre) avec le même balayage et une pastille d’**exclamation** (l’or est prioritaire sur le bleu). Elle redevient monochrome une fois toutes les tâches terminées et consultées. Le mode contraste élevé renforce encore le contraste. Avec « Réduire les animations » activé dans macOS ou le balayage désactivé dans `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, le balayage s’arrête, mais les couleurs et les pastilles statiques distinguent toujours les états.
+La baleine de la barre des menus a quatre états : **au repos**, elle utilise l’icône monochrome par défaut (blanche sur une barre sombre, sombre sur une barre claire) ; **pendant qu’une tâche s’exécute**, elle devient bleue (bleu de marque DeepSeek `#4D6BFE` sur barre claire, éclairci en `#7C94FF` sur barre sombre) avec un balayage lumineux doux répété ; **quand une tâche est terminée et attend votre consultation**, elle reste bleu uni sans balayage ; **pendant l’attente de votre confirmation ou autorisation**, elle devient or chaud (`#B45309` sur barre claire, `#FACD68` sur barre sombre) avec le même balayage (l’or est prioritaire sur le bleu). Elle redevient monochrome une fois toutes les tâches terminées et consultées. Le mode contraste élevé renforce encore le contraste. Avec « Réduire les animations » activé dans macOS ou le balayage désactivé dans `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, le balayage s’arrête ; l’exécution et les tâches terminées non consultées apparaissent alors toutes deux en bleu statique.
 
-![États de la barre des menus : repos monochrome, balayage bleu en exécution avec pastille d’anneau, bleu uni terminé à consulter avec coche et balayage or en attente de confirmation avec point d’exclamation](../../assets/menu-bar-attention.png)
+![États de la barre des menus : repos monochrome, balayage bleu en exécution, bleu uni terminé à consulter et balayage or en attente de confirmation](../../assets/menu-bar-attention.png)
 
 ## Configuration
 
@@ -125,7 +125,7 @@ Les réglages sont stockés dans la configuration des plugins du profil DSH et s
 | `allowDisplaySleep` | `false` | `true` / `false` | `true` : l’écran peut s’éteindre et se verrouiller pendant que le système reste éveillé ; `false` : l’écran reste allumé aussi |
 | `graceSeconds` | `60` | `0`–`300` | Délai avant de libérer le verrouillage après la fin de toutes les tâches en mode `task` |
 | `showInMenuBar` | `true` | `true` / `false` | Afficher l’icône DSH dans la barre des menus de macOS (bureau uniquement) |
-| `attentionAnimation` | `true` | `true` / `false` | Répéter le balayage bleu / or pendant l’exécution ou l’attente d’une confirmation (désactivé = pas de balayage, mais les couleurs et pastilles statiques restent ; « Réduire les animations » macOS prioritaire) |
+| `attentionAnimation` | `true` | `true` / `false` | Répéter le balayage bleu / or pendant l’exécution ou l’attente d’une confirmation (désactivé = exécution et tâches terminées non consultées toutes deux en bleu statique ; « Réduire les animations » macOS prioritaire) |
 
 ## Fonctionnement et confidentialité
 

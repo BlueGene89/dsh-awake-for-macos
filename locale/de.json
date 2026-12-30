@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Awake for macOS",
-    "description": "Hält den Mac bei Bedarf wach: immer aktiv, nur während Aufgaben laufen (mit Karenzzeit) oder nach Display-Schlaf und Sperre. In den Einstellungen lassen sich Modi, Karenzzeit und Menüleisten-Erinnerungen steuern. Der Wal in der Menüleiste passt seine Farben an helle und dunkle Menüleisten an: Leerlauf einfarbig, laufende Aufgaben blau mit Sweep und Ring-Badge, ungesehene erledigte Aufgaben statisch blau mit Haken-Badge, Bestätigungen gold mit Sweep und Ausrufezeichen-Badge; er öffnet Aufgaben, neuen Chat, Neustart und Beenden.",
+    "description": "Hält den Mac bei Bedarf wach: immer aktiv, nur während Aufgaben laufen (mit Karenzzeit) oder nach Display-Schlaf und Sperre. In den Einstellungen lassen sich Modi, Karenzzeit und Menüleisten-Erinnerungen steuern. Der Wal in der Menüleiste passt seine Farben an helle und dunkle Menüleisten an: Leerlauf einfarbig, laufende Aufgaben blau mit Sweep, ungesehene erledigte Aufgaben statisch blau, Bestätigungen gold mit Sweep; er öffnet Aufgaben, neuen Chat, Neustart und Beenden.",
     "detail": "docs/i18n/README.de.md"
   }
 }

@@ -29,8 +29,7 @@ struct MenuIconStyle: Equatable {
     }
 }
 
-/// Draws the colored whale and its static state badge. The badge makes
-/// running, completed-unread and attention distinct even when motion is off.
+/// Draws the colored whale adapted to the current menu-bar appearance.
 enum MenuIconRenderer {
     private struct RGB {
         let r: Double
@@ -43,9 +42,6 @@ enum MenuIconRenderer {
     }
 
     private static let canvas: CGFloat = 64
-    private static let badgeCenter = CGPoint(x: 47, y: 15.5)
-    private static let badgeRadius: CGFloat = 10.5
-    private static let cutoutRadius: CGFloat = 13.5
 
     private static func whaleColor(for state: String, style: MenuIconStyle) -> RGB {
         if state == "attention" {
@@ -68,59 +64,6 @@ enum MenuIconRenderer {
             : RGB(r: 0.302, g: 0.420, b: 0.996)
     }
 
-    private static func glyphColor(style: MenuIconStyle) -> RGB {
-        style.isDark
-            ? RGB(r: 0.063, g: 0.082, b: 0.122)
-            : RGB(r: 1.0, g: 1.0, b: 1.0)
-    }
-
-    private static func badgeRect(radius: CGFloat) -> CGRect {
-        CGRect(
-            x: badgeCenter.x - radius,
-            y: badgeCenter.y - radius,
-            width: radius * 2,
-            height: radius * 2
-        )
-    }
-
-    private static func stroke(_ ctx: CGContext, color: RGB, width: CGFloat, path: CGPath) {
-        ctx.addPath(path)
-        ctx.setStrokeColor(color.cgColor)
-        ctx.setLineWidth(width)
-        ctx.setLineCap(.round)
-        ctx.setLineJoin(.round)
-        ctx.strokePath()
-    }
-
-    private static func drawRunningGlyph(_ ctx: CGContext, color: RGB) {
-        let path = CGMutablePath()
-        path.addArc(
-            center: badgeCenter,
-            radius: 4.7,
-            startAngle: 0.65,
-            endAngle: 5.55,
-            clockwise: false
-        )
-        stroke(ctx, color: color, width: 3.3, path: path)
-    }
-
-    private static func drawUnreadGlyph(_ ctx: CGContext, color: RGB) {
-        let path = CGMutablePath()
-        path.move(to: CGPoint(x: 42.4, y: 15.7))
-        path.addLine(to: CGPoint(x: 45.9, y: 12.0))
-        path.addLine(to: CGPoint(x: 52.0, y: 19.4))
-        stroke(ctx, color: color, width: 3.4, path: path)
-    }
-
-    private static func drawAttentionGlyph(_ ctx: CGContext, color: RGB) {
-        let path = CGMutablePath()
-        path.move(to: CGPoint(x: badgeCenter.x, y: 14.3))
-        path.addLine(to: CGPoint(x: badgeCenter.x, y: 20.5))
-        stroke(ctx, color: color, width: 3.6, path: path)
-        ctx.setFillColor(color.cgColor)
-        ctx.fillEllipse(in: CGRect(x: badgeCenter.x - 1.9, y: 9.3, width: 3.8, height: 3.8))
-    }
-
     static func baseImage(state: String, style: MenuIconStyle, maskImage: CGImage) -> NSImage? {
         guard state == "attention" || state == "running" || state == "unread" else { return nil }
         guard let ctx = CGContext(
@@ -138,30 +81,10 @@ enum MenuIconRenderer {
 
         // Use the whale's alpha as a mask, then replace it with the state color.
         ctx.draw(maskImage, in: rect)
-        let stateColor = whaleColor(for: state, style: style)
         ctx.setBlendMode(.sourceIn)
-        ctx.setFillColor(stateColor.cgColor)
+        ctx.setFillColor(whaleColor(for: state, style: style).cgColor)
         ctx.fill(rect)
         ctx.setBlendMode(.normal)
-
-        // Leave a clean gap around the badge so it separates from the whale.
-        ctx.setBlendMode(.clear)
-        ctx.fillEllipse(in: badgeRect(radius: cutoutRadius))
-        ctx.setBlendMode(.normal)
-        ctx.setFillColor(stateColor.cgColor)
-        ctx.fillEllipse(in: badgeRect(radius: badgeRadius))
-
-        let glyph = glyphColor(style: style)
-        switch state {
-        case "running":
-            drawRunningGlyph(ctx, color: glyph)
-        case "unread":
-            drawUnreadGlyph(ctx, color: glyph)
-        case "attention":
-            drawAttentionGlyph(ctx, color: glyph)
-        default:
-            break
-        }
 
         guard let cgImage = ctx.makeImage() else { return nil }
         let image = NSImage(cgImage: cgImage, size: NSSize(width: 18, height: 18))

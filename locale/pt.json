@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Awake for macOS",
-    "description": "Mantém o Mac acordado conforme necessário: sempre ativo, apenas durante tarefas (com carência) ou após a tela apagar e bloquear. Ajuste modos, carência e avisos da barra de menus nas Configurações. A baleia da barra de menus adapta as cores a barras claras e escuras: ociosa monocromática, azul com passada e anel em execução, azul sólido com visto para tarefa concluída não vista e dourado com passada e exclamação para confirmação; abre tarefas, nova conversa, reiniciar ou encerrar.",
+    "description": "Mantém o Mac acordado conforme necessário: sempre ativo, apenas durante tarefas (com carência) ou após a tela apagar e bloquear. Ajuste modos, carência e avisos da barra de menus nas Configurações. A baleia da barra de menus adapta as cores a barras claras e escuras: ociosa monocromática, azul com passada em execução, azul sólido para tarefa concluída não vista e dourado com passada para confirmação; abre tarefas, nova conversa, reiniciar ou encerrar.",
     "detail": "docs/i18n/README.pt.md"
   }
 }

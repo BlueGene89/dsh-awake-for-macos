@@ -19,14 +19,14 @@ Awake for macOS é um plugin para evitar a suspensão no [DeepSeek Harness](http
 
 - **Manter acordado**: sempre ativo, apenas durante tarefas (mensagens na fila, trabalhos em segundo plano e carência) ou após a tela apagar e bloquear.
 - **Configurações**: ajuste o modo, a política de tela, a carência, o ícone e os avisos da barra de menus.
-- **Barra de menus**: a baleia mostra o estado de relance (ociosa monocromática; em execução, azul com passada e selo de anel; concluída não vista, azul sólido com selo de visto; aguardando confirmação, dourado com passada e selo de exclamação; as cores se adaptam a barras claras e escuras) e abre tarefas, nova conversa, troca de modo, reiniciar ou encerrar.
+- **Barra de menus**: a baleia mostra o estado de relance (ociosa monocromática; em execução, azul com passada; concluída não vista, azul sólido; aguardando confirmação, dourado com passada; as cores se adaptam a barras claras e escuras) e abre tarefas, nova conversa, troca de modo, reiniciar ou encerrar.
 
 ## Instalação com um clique (para iniciantes)
 
 Abra o DeepSeek Harness, copie a mensagem abaixo no chat e deixe o DeepSeek instalar e ativar o plugin para você:
 
 ```text
-Use o gerenciador de plugins do DeepSeek Harness para instalar e ativar o plugin dsh-awake-for-macos (Awake for macOS). Prefira o pacote npm dsh-awake-for-macos; se não estiver disponível, use este pacote de instalação: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz. Confirme que ele ficou ativo e diga se é necessário reiniciar; se precisar da minha aprovação, oriente-me passo a passo.
+Use o gerenciador de plugins do DeepSeek Harness para instalar e ativar o plugin dsh-awake-for-macos (Awake for macOS). Prefira o pacote npm dsh-awake-for-macos; se não estiver disponível, use este pacote de instalação: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz. Confirme que ele ficou ativo e diga se é necessário reiniciar; se precisar da minha aprovação, oriente-me passo a passo.
 ```
 
 Se o DeepSeek pedir para confirmar permissões, ativar o plugin ou reiniciar o aplicativo, siga as instruções na tela.
@@ -61,7 +61,7 @@ Se o DeepSeek pedir para confirmar permissões, ativar o plugin ou reiniciar o a
 ### Opção 1: instalar o pacote da Release (recomendado)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz
 ```
 
 Também é possível abrir **Plugins → Add plugin** no DeepSeek Harness Desktop e colar a URL do pacote.
@@ -111,9 +111,9 @@ O logotipo oficial do DSH (baleia) aparece na barra de menus do macOS. Clique pa
 
 Desative **Show DSH icon in the menu bar** em `Settings → Stay awake → Menu bar`.
 
-A baleia da barra de menus tem quatro estados: **ociosa** usa o ícone monocromático padrão (branco em barra escura, escuro em barra clara); **enquanto uma tarefa está em execução** fica azul (azul da marca DeepSeek `#4D6BFE` em barras claras, clareado para `#7C94FF` em barras escuras) com passadas de luz suaves repetidas e um selo de **anel aberto**; **quando uma tarefa termina e aguarda sua visualização**, permanece azul sólido sem passada e mostra um selo de **visto**; **enquanto espera sua confirmação ou aprovação** fica dourada quente (`#B45309` em barras claras, `#FACD68` em barras escuras) com a mesma passada e um selo de **exclamação** (o dourado tem prioridade sobre o azul). Volta ao monocromático quando todas as tarefas terminam e são visualizadas. O modo de alto contraste reforça ainda mais o contraste. Com «Reduzir movimento» ativado no macOS ou a passada desativada em `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, a passada para, mas as cores e os selos estáticos continuam distinguindo os estados.
+A baleia da barra de menus tem quatro estados: **ociosa** usa o ícone monocromático padrão (branco em barra escura, escuro em barra clara); **enquanto uma tarefa está em execução** fica azul (azul da marca DeepSeek `#4D6BFE` em barras claras, clareado para `#7C94FF` em barras escuras) com passadas de luz suaves repetidas; **quando uma tarefa termina e aguarda sua visualização**, permanece azul sólido sem passada; **enquanto espera sua confirmação ou aprovação** fica dourada quente (`#B45309` em barras claras, `#FACD68` em barras escuras) com a mesma passada (o dourado tem prioridade sobre o azul). Volta ao monocromático quando todas as tarefas terminam e são visualizadas. O modo de alto contraste reforça ainda mais o contraste. Com «Reduzir movimento» ativado no macOS ou a passada desativada em `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, a passada para; em execução e concluída não vista ficam então ambas em azul estático.
 
-![Estados da barra de menus: ociosa monocromática, passada azul em execução com selo de anel, azul sólido concluído aguardando visualização com visto e passada dourada de atenção com ponto de exclamação](../../assets/menu-bar-attention.png)
+![Estados da barra de menus: ociosa monocromática, passada azul em execução, azul sólido concluído aguardando visualização e passada dourada de atenção](../../assets/menu-bar-attention.png)
 
 ## Configuração
 
@@ -125,7 +125,7 @@ As configurações ficam na configuração de plugins do perfil do DSH e passam 
 | `allowDisplaySleep` | `false` | `true` / `false` | `true`: a tela pode apagar e bloquear enquanto o sistema permanece acordado; `false`: a tela também permanece acesa |
 | `graceSeconds` | `60` | `0`–`300` | Espera antes de liberar o bloqueio após o fim de todas as tarefas no modo `task` |
 | `showInMenuBar` | `true` | `true` / `false` | Mostrar o ícone do DSH na barra de menus do macOS (somente desktop) |
-| `attentionAnimation` | `true` | `true` / `false` | Repetir a passada azul / dourada durante a execução ou espera de confirmação (desligado = sem passada, mas cores e selos estáticos continuam; «Reduzir movimento» do macOS tem prioridade) |
+| `attentionAnimation` | `true` | `true` / `false` | Repetir a passada azul / dourada durante a execução ou espera de confirmação (desligado = em execução e concluída não vista ambas em azul estático; «Reduzir movimento» do macOS tem prioridade) |
 
 ## Como funciona e privacidade
 
