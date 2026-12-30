@@ -34,7 +34,8 @@ import {
   normalizeMode,
 } from './lib/controller.js'
 import { buildAppActionScript, buildDesktopLaunchEnv, detectDesktopControl } from './lib/app-control.js'
-import { buildMenuTasks, buildUnreadTasks, isUnreadState, startMenuBarServer } from './lib/menubar.js'
+import { buildMenuTasks, buildUnreadTasks, isUnreadState, nextMenuItems, startMenuBarServer } from './lib/menubar.js'
+import { followReadStates } from './lib/read-state.js'
 
 export const name = 'dsh-awake-for-macos'
 export const inject = ['webServer', 'approval', 'userQuestions']
@@ -439,9 +440,12 @@ export function apply(ctx, config = {}) {
     if (sessions !== undefined && typeof sessions.list === 'function') {
       try {
         const value = await sessions.list({}, AbortSignal.timeout(3000))
-        const nextItems = Array.isArray(value?.items) ? value.items : []
-        lastMenuItems = nextItems
-        items = nextItems
+        items = nextMenuItems(lastMenuItems, value)
+        if (Array.isArray(value?.items)) {
+          lastMenuItems = items
+        } else {
+          warn('menu bar session list returned a malformed value')
+        }
       } catch (error) {
         items = lastMenuItems
         warn(`menu bar session list failed: ${errorMessage(error)}`)
@@ -776,42 +780,20 @@ export function apply(ctx, config = {}) {
     const abort = new AbortController()
     const status = getService(ctx, 'sessionStatus')
     if (status !== undefined && typeof status.follow === 'function') {
-      void (async () => {
-        let delay = 1000
-        const wait = (ms) => new Promise((resolve) => {
-          const done = () => {
-            clearTimeout(timer)
-            abort.signal.removeEventListener('abort', done)
-            resolve()
+      void followReadStates({
+        follow: (signal) => status.follow(signal),
+        signal: abort.signal,
+        onFrame: (frame) => {
+          if (closed) return
+          if (frame?.type === 'baseline' && Array.isArray(frame.items)) {
+            unreadSessions.clear()
+            for (const item of frame.items) recordSessionReadState(item)
+          } else if (frame?.type === 'changed') {
+            recordSessionReadState(frame.state)
           }
-          const timer = setTimeout(done, ms)
-          abort.signal.addEventListener('abort', done, { once: true })
-        })
-        while (!closed && !abort.signal.aborted) {
-          try {
-            for await (const frame of status.follow(abort.signal)) {
-              if (closed) break
-              if (frame?.type === 'baseline' && Array.isArray(frame.items)) {
-                delay = 1000
-                unreadSessions.clear()
-                for (const item of frame.items) recordSessionReadState(item)
-              } else if (frame?.type === 'changed') {
-                recordSessionReadState(frame.state)
-              }
-            }
-            if (!closed && !abort.signal.aborted) {
-              warn('session read-state stream ended; reconnecting')
-            }
-          } catch (error) {
-            if (!closed && !abort.signal.aborted) {
-              warn(`session read-state stream failed: ${errorMessage(error)}`)
-            }
-          }
-          if (closed || abort.signal.aborted) break
-          await wait(delay)
-          delay = Math.min(delay * 2, 30000)
-        }
-      })()
+        },
+        warn,
+      })
     }
     return () => {
       closed = true

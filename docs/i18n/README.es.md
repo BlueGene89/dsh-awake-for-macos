@@ -26,7 +26,7 @@ Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](ht
 Abre DeepSeek Harness, copia el mensaje de abajo en el chat y deja que DeepSeek instale y active el plugin por ti:
 
 ```text
-Usa el gestor de plugins de DeepSeek Harness para instalar y activar el plugin dsh-awake-for-macos (Awake for macOS). Prefiere el paquete npm dsh-awake-for-macos; si no está disponible, usa este paquete de instalación: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Confirma que quedó activado y dime si hace falta reiniciar; si necesitas mi aprobación, guíame paso a paso.
+Usa el gestor de plugins de DeepSeek Harness para instalar y activar el plugin dsh-awake-for-macos (Awake for macOS). Prefiere el paquete npm dsh-awake-for-macos; si no está disponible, usa este paquete de instalación: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz. Confirma que quedó activado y dime si hace falta reiniciar; si necesitas mi aprobación, guíame paso a paso.
 ```
 
 Si DeepSeek te pide confirmar permisos, activar el plugin o reiniciar la aplicación, sigue sus indicaciones.
@@ -60,7 +60,7 @@ Si DeepSeek te pide confirmar permisos, activar el plugin o reiniciar la aplicac
 ### Opción 1: instalar el paquete de Release (recomendado)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
 ```
 
 También puedes abrir **Plugins → Add plugin** en DeepSeek Harness Desktop y pegar la URL del paquete.

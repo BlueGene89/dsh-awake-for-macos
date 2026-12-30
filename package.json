@@ -1,6 +1,6 @@
 {
   "name": "dsh-awake-for-macos",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "description": "Keep this Mac awake as needed: always on, only while tasks run (with a grace period), or after display sleep and lock. Tune modes, grace, and menu-bar reminders in Settings. The menu-bar whale shows idle white, blue sweep while running, solid blue for completed-unread, gold sweep for confirmation, and opens tasks, a new chat, restart, or quit.",
   "author": "BlueGene89",
   "license": "MIT",
@@ -48,7 +48,8 @@
     "ui/package-lock.json",
     "ui/src",
     "docs",
-    "screenshots.json"
+    "screenshots.json",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "dsh": "^0.4.0-rc.1",

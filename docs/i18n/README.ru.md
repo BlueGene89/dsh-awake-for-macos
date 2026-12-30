@@ -26,7 +26,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 Открой DeepSeek Harness, скопируй сообщение ниже в чат — DeepSeek сам установит и включит плагин:
 
 ```text
-Установи и включи плагин dsh-awake-for-macos (Awake for macOS) через менеджер плагинов DeepSeek Harness. Используй npm-пакет dsh-awake-for-macos; если он недоступен, скачай установочный пакет: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz. Подтверди, что плагин включён, и напиши, нужна ли перезагрузка; если требуется моё подтверждение, веди меня по шагам.
+Установи и включи плагин dsh-awake-for-macos (Awake for macOS) через менеджер плагинов DeepSeek Harness. Используй npm-пакет dsh-awake-for-macos; если он недоступен, скачай установочный пакет: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz. Подтверди, что плагин включён, и напиши, нужна ли перезагрузка; если требуется моё подтверждение, веди меня по шагам.
 ```
 
 Если DeepSeek попросит подтвердить разрешения, включить плагин или перезапустить приложение, просто следуй его подсказкам.
@@ -60,7 +60,7 @@ Awake for macOS — плагин, который не даёт Mac уходит�
 ### Вариант 1: установить пакет из Release (рекомендуется)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.7/dsh-awake-for-macos-0.9.7.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
 ```
 
 Также можно открыть **Plugins → Add plugin** в DeepSeek Harness Desktop и вставить ссылку на пакет.
