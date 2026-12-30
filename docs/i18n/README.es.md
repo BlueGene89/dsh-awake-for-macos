@@ -11,7 +11,7 @@
 
 [简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | Español | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop para macOS. Usa la utilidad integrada `caffeinate` para mantener el Mac despierto cuando hace falta: siempre o solo mientras se ejecutan agentes y trabajos en segundo plano. También puedes permitir que la pantalla se apague y se bloquee mientras el sistema y las tareas siguen activos.
 
@@ -19,14 +19,14 @@ Awake for macOS es un plugin para evitar la suspensión en [DeepSeek Harness](ht
 
 - **Mantener despierto**: siempre activo, solo mientras hay tareas (con mensajes en cola, trabajos en segundo plano y plazo de gracia) o tras apagarse y bloquearse la pantalla.
 - **Ajustes**: configura el modo, la política de pantalla, el plazo y el icono/avisos de la barra de menús.
-- **Barra de menús**: la ballena muestra el estado de un vistazo (inactiva blanca, azul con barrido en ejecución, azul sólido si terminó sin verse, oro con barrido si espera confirmación) y abre tareas, nuevo chat, cambio de modo, reiniciar o salir.
+- **Barra de menús**: la ballena muestra el estado de un vistazo (inactiva monocroma; en ejecución, azul con barrido y distintivo de anillo; terminada sin ver, azul sólido con distintivo de marca de verificación; esperando confirmación, oro con barrido y distintivo de exclamación; los colores se adaptan a barras claras y oscuras) y abre tareas, nuevo chat, cambio de modo, reiniciar o salir.
 
 ## Instalación en un clic (para principiantes)
 
 Abre DeepSeek Harness, copia el mensaje de abajo en el chat y deja que DeepSeek instale y active el plugin por ti:
 
 ```text
-Usa el gestor de plugins de DeepSeek Harness para instalar y activar el plugin dsh-awake-for-macos (Awake for macOS). Prefiere el paquete npm dsh-awake-for-macos; si no está disponible, usa este paquete de instalación: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz. Confirma que quedó activado y dime si hace falta reiniciar; si necesitas mi aprobación, guíame paso a paso.
+Usa el gestor de plugins de DeepSeek Harness para instalar y activar el plugin dsh-awake-for-macos (Awake for macOS). Prefiere el paquete npm dsh-awake-for-macos; si no está disponible, usa este paquete de instalación: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz. Confirma que quedó activado y dime si hace falta reiniciar; si necesitas mi aprobación, guíame paso a paso.
 ```
 
 Si DeepSeek te pide confirmar permisos, activar el plugin o reiniciar la aplicación, sigue sus indicaciones.
@@ -53,14 +53,15 @@ Si DeepSeek te pide confirmar permisos, activar el plugin o reiniciar la aplicac
 
 - DeepSeek Harness Desktop en macOS
 - DSH `^0.4.0-rc.1`
-- Solo funciona en macOS; la versión web y otras plataformas no inician `caffeinate`
+- macOS 13 o posterior
+- Solo funciona en macOS; Linux y Windows no inician `caffeinate`
 
 ## Instalación
 
 ### Opción 1: instalar el paquete de Release (recomendado)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
 ```
 
 También puedes abrir **Plugins → Add plugin** en DeepSeek Harness Desktop y pegar la URL del paquete.
@@ -110,9 +111,9 @@ El logotipo oficial de la ballena de DSH aparece en la barra de menús de macOS.
 
 Desactiva **Show DSH icon in the menu bar** en `Settings → Stay awake → Menu bar`.
 
-La ballena de la barra de menús tiene cuatro estados: **inactiva** usa el icono monocromo predeterminado (blanco sobre barra oscura); **con una tarea en ejecución** se vuelve azul de marca DeepSeek (`#4D6BFE`, el azul de la ballena de la app móvil de DeepSeek) con un barrido de luz suave repetido; **cuando una tarea termina y espera que la veas**, permanece azul sólido sin barrido; **mientras espera tu confirmación o aprobación** se vuelve oro cálido con el mismo barrido (el oro tiene prioridad sobre el azul). Vuelve al monocromo cuando todas las tareas terminan y se han visto. Con «Reducir movimiento» activado en macOS solo se muestra el color estático. Puedes desactivar el barrido en `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; los colores azul/oro estáticos se mantienen.
+La ballena de la barra de menús tiene cuatro estados: **inactiva** usa el icono monocromo predeterminado (blanco sobre barra oscura, oscuro sobre barra clara); **con una tarea en ejecución** se vuelve azul (azul de marca DeepSeek `#4D6BFE` en barras claras, aclarado a `#7C94FF` en barras oscuras) con un barrido de luz suave repetido y un distintivo de **anillo abierto**; **cuando una tarea termina y espera que la veas**, permanece azul sólido sin barrido y muestra un distintivo de **marca de verificación**; **mientras espera tu confirmación o aprobación** se vuelve oro cálido (`#B45309` en barras claras, `#FACD68` en barras oscuras) con el mismo barrido y un distintivo de **exclamación** (el oro tiene prioridad sobre el azul). Vuelve al monocromo cuando todas las tareas terminan y se han visto. El modo de alto contraste refuerza aún más el contraste. Con «Reducir movimiento» activado en macOS o el barrido desactivado en `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, el barrido se detiene, pero los colores y los distintivos estáticos siguen distinguiendo los estados.
 
-![Estados de la barra de menús: inactiva monocroma, barrido azul en ejecución, azul sólido al terminar pendiente de ver y barrido dorado de atención](../../assets/menu-bar-attention.png)
+![Estados de la barra de menús: inactiva monocroma, barrido azul en ejecución con distintivo de anillo, azul sólido al terminar pendiente de ver con marca de verificación y barrido dorado de atención con signo de exclamación](../../assets/menu-bar-attention.png)
 
 ## Configuración
 
@@ -124,7 +125,7 @@ Los ajustes se guardan en la configuración de plugins del perfil de DSH y tiene
 | `allowDisplaySleep` | `false` | `true` / `false` | `true`: la pantalla puede apagarse y bloquearse mientras el sistema sigue despierto; `false`: la pantalla también permanece despierta |
 | `graceSeconds` | `60` | `0`–`300` | Margen de espera antes de liberar el bloqueo cuando terminan todas las tareas en modo `task` |
 | `showInMenuBar` | `true` | `true` / `false` | Mostrar el icono de DSH en la barra de menús de macOS (solo escritorio) |
-| `attentionAnimation` | `true` | `true` / `false` | Repetir el barrido azul / dorado mientras hay tareas en ejecución o se espera confirmación (desactivado = solo colores estáticos; «Reducir movimiento» de macOS manda) |
+| `attentionAnimation` | `true` | `true` / `false` | Repetir el barrido azul / dorado mientras hay tareas en ejecución o se espera confirmación (desactivado = sin barrido, pero se mantienen colores y distintivos estáticos; «Reducir movimiento» de macOS manda) |
 
 ## Funcionamiento y privacidad
 

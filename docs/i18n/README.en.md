@@ -11,7 +11,7 @@
 
 [简体中文](../../README.md) | English | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS is a sleep-prevention plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop on macOS. It uses the built-in `caffeinate` utility to keep the Mac awake when needed: always, or only while agents and background jobs are running. You can also let the display sleep and lock while keeping the system and tasks running.
 
@@ -19,14 +19,14 @@ Awake for macOS is a sleep-prevention plugin for [DeepSeek Harness](https://gith
 
 - **Stay awake**: always on, only while tasks run (queued messages, background jobs, and a grace period), or after display sleep and lock.
 - **Settings**: tune the mode, display-sleep policy, grace period, and menu-bar icon and sweep reminders.
-- **Menu bar**: the whale shows status at a glance (idle white, blue sweep running, solid blue completed-unread, gold sweep confirmation) and opens tasks, a new chat, mode switch, restart, or quit.
+- **Menu bar**: the whale shows status at a glance (idle monochrome; running blue sweep with a ring badge; completed-unread solid blue with a check badge; confirmation gold sweep with an exclamation badge; colors adapt to light and dark menu bars) and opens tasks, a new chat, mode switch, restart, or quit.
 
 ## One-click install (beginner friendly)
 
 Open DeepSeek Harness, copy the prompt below into the chat, and let DeepSeek install and enable the plugin for you:
 
 ```text
-Please use the DeepSeek Harness plugin manager to install and enable the plugin dsh-awake-for-macos (Awake for macOS). Prefer the npm package dsh-awake-for-macos; if it is unavailable, use this install package: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz. Confirm that the plugin is enabled and tell me whether a restart is needed; if you need my approval, guide me step by step.
+Please use the DeepSeek Harness plugin manager to install and enable the plugin dsh-awake-for-macos (Awake for macOS). Prefer the npm package dsh-awake-for-macos; if it is unavailable, use this install package: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz. Confirm that the plugin is enabled and tell me whether a restart is needed; if you need my approval, guide me step by step.
 ```
 
 If DeepSeek asks you to approve permissions, enable the plugin, or restart the app, follow its prompts.
@@ -53,14 +53,15 @@ If DeepSeek asks you to approve permissions, enable the plugin, or restart the a
 
 - DeepSeek Harness Desktop on macOS
 - DSH `^0.4.0-rc.1`
-- macOS only; the Web version and other platforms never start `caffeinate`
+- macOS 13 or later
+- macOS only; Linux and Windows never start `caffeinate`
 
 ## Installation
 
 ### Option 1: Install the Release tarball (recommended)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
 ```
 
 Or open **Plugins → Add plugin** in DeepSeek Harness Desktop and paste the tarball URL.
@@ -110,9 +111,9 @@ The official DSH whale logo appears in the macOS menu bar. Click it to open the 
 
 Turn off **Show DSH icon in the menu bar** under `Settings → Stay awake → Menu bar`.
 
-The menu-bar whale has four states: **idle** is the default monochrome icon (white on a dark menu bar); **while a task is running** it turns DeepSeek brand blue (`#4D6BFE`, the blue of the DeepSeek mobile app whale) with a repeating soft sweep; **when a task finishes and waits for you to view it**, it stays solid blue with no sweep; **while waiting for your confirmation or approval** it turns warm gold with the same sweep (gold takes priority over blue). The icon returns to monochrome once all tasks have finished and been viewed. With macOS Reduce Motion enabled, only the static color is shown. Turn off the sweep under `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`; the static blue/gold colors remain.
+The menu-bar whale has four states: **idle** is the default monochrome icon (white on a dark menu bar, dark on a light menu bar); **while a task is running** it turns blue (DeepSeek brand blue `#4D6BFE` on light menu bars, lightened to `#7C94FF` on dark menu bars) with a repeating soft sweep and an **open ring** badge; **when a task finishes and waits for you to view it**, it stays solid blue without sweeping and shows a **check** badge; **while waiting for your confirmation or approval** it turns warm gold (`#B45309` on light menu bars, `#FACD68` on dark menu bars) with the same sweep and an **exclamation** badge (gold takes priority over blue). The icon returns to monochrome once all tasks have finished and been viewed. High contrast mode strengthens the contrast further. With macOS Reduce Motion enabled, or the sweep turned off under `Settings → Stay awake → Menu bar → Continuous light-sweep reminder`, the sweep stops, but colors and static badges still distinguish the states.
 
-![Menu-bar states: monochrome idle, DeepSeek-blue running sweep, and gold attention sweep](../../assets/menu-bar-attention.png)
+![Menu-bar states: monochrome idle, blue running sweep with a ring badge, solid blue completed-unread with a check badge, and gold confirmation sweep with an exclamation badge](../../assets/menu-bar-attention.png)
 
 ## Configuration
 
@@ -124,7 +125,7 @@ Plugin settings live in the DSH profile's plugin configuration and take effect i
 | `allowDisplaySleep` | `false` | `true` / `false` | `true` lets the display sleep and lock while the system stays awake; `false` keeps the display awake too |
 | `graceSeconds` | `60` | `0`–`300` | Delay before releasing the wake lock after all tasks finish in `task` mode |
 | `showInMenuBar` | `true` | `true` / `false` | Show the DSH icon in the macOS menu bar (Desktop only) |
-| `attentionAnimation` | `true` | `true` / `false` | Keep playing the blue / gold light sweep while tasks run or await confirmation; completed-unread is always solid blue (static colors remain when off; macOS Reduce Motion always wins) |
+| `attentionAnimation` | `true` | `true` / `false` | Keep playing the blue / gold light sweep while tasks run or await confirmation; completed-unread is always solid blue (when off, colors and static badges remain; macOS Reduce Motion always wins) |
 
 ## How it works and privacy
 

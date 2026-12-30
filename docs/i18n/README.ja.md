@@ -11,7 +11,7 @@
 
 [简体中文](../../README.md) | [English](README.en.md) | 日本語 | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop 向けのスリープ防止プラグインです。macOS 標準の `caffeinate` を使い、必要なときに Mac を起きたままにします。常時オン、またはエージェントやバックグラウンドジョブの実行中だけにするかを選べ、ディスプレイが消灯・ロックされた後も実行を続けるオプションもあります。
 
@@ -19,14 +19,14 @@ Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/
 
 - **常時オン**：常時オン、タスク実行中のみ（待機メッセージ・バックグラウンドジョブ・猶予時間を含む）、またはディスプレイ消灯・ロック後も継続。
 - **設定**：設定ページでモード、ディスプレイ消灯ポリシー、猶予時間、メニューバーアイコンとスイープ通知を調整。
-- **メニューバー**：クジラが状態をひと目で表示（待機は白、実行中は青いスイープ、完了確認待ちは静的な青、確認待ちは金色のスイープ）し、タスク確認・新しい会話・モード切替・再起動・終了を実行できます。
+- **メニューバー**：クジラが状態をひと目で表示（待機は単色、実行中は青いスイープ＋リングバッジ、完了確認待ちは静的な青＋チェックバッジ、確認待ちは金色のスイープ＋感嘆符バッジ。配色は明暗のメニューバーに自動対応）し、タスク確認・新しい会話・モード切替・再起動・終了を実行できます。
 
 ## ワンクリックインストール（初心者向け）
 
 DeepSeek Harness を開き、下のプロンプトをコピーしてチャットに送るだけで、DeepSeek がプラグインのインストールと有効化を行います：
 
 ```text
-DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
+DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
 ```
 
 許可の確認、プラグインの有効化、アプリの再起動を求められた場合は、表示される指示に従ってください。
@@ -53,14 +53,15 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 
 - macOS 版 DeepSeek Harness Desktop
 - DSH `^0.4.0-rc.1`
-- macOS のみ有効。Web 版や他の OS では `caffeinate` は起動しません。
+- macOS 13 以降
+- macOS のみ有効。Linux や Windows では `caffeinate` は起動しません。
 
 ## インストール
 
 ### 方法 1：Release パッケージをインストール（推奨）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
 ```
 
 DeepSeek Harness Desktop の「プラグイン → プラグインを追加」から上記の URL を貼り付けてもインストールできます。
@@ -110,9 +111,9 @@ macOS のメニューバーに DSH のクジラのロゴが表示されます。
 
 `Settings → Stay awake → Menu bar` で「Show DSH icon in the menu bar」をオフにできます。
 
-メニューバーのクジラには 4 つの状態があります：**アイドル**時は既定の単色（暗いメニューバーでは白）。**タスク実行中**は DeepSeek のブランドブルー（`#4D6BFE`、DeepSeek モバイルアプリのクジラの青）になり光が繰り返し優しくスイープします。**タスクが完了して確認待ち**のときは静的な青のまま、スイープしません。**確認や承認待ち**のときは暖かい金色になり同じスイープを再生します（金色が優先）。すべてのタスクが終わって確認済みになると単色に戻ります。macOS の「視差効果を減らす」が有効な場合は静的な色のみ表示します。`Settings → Stay awake → Menu bar → Continuous light-sweep reminder` でスイープをオフにできます（静的な青／金色は残ります）。
+メニューバーのクジラには 4 つの状態があります：**アイドル**時は既定の単色（暗いメニューバーでは白、明るいメニューバーでは濃色）。**タスク実行中**は青（明るいメニューバーでは DeepSeek ブランドブルー `#4D6BFE`、暗いメニューバーでは `#7C94FF` に明るく調整）になり、優しいスイープを繰り返しながら**開いたリング**バッジを表示します。**タスクが完了して確認待ち**のときはスイープせず静的な青のまま、**チェック**バッジを表示します。**確認や承認待ち**のときは暖かい金色（明るいメニューバーでは `#B45309`、暗いメニューバーでは `#FACD68`）になり、同じスイープと**感嘆符**バッジを表示します（金色が優先）。すべてのタスクが終わって確認済みになると単色に戻ります。ハイコントラストモードではさらにコントラストが強まります。macOS の「視差効果を減らす」が有効な場合や `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` をオフにした場合でも、スイープは止まりますが、色と静的なバッジで状態を区別できます。
 
-![メニューバーの状態：アイドルの単色、実行中の青いスイープ、完了確認待ちの静的な青、確認待ちの金色スイープ](../../assets/menu-bar-attention.png)
+![メニューバーの状態：アイドルの単色、実行中の青いスイープ＋リングバッジ、完了確認待ちの静的な青＋チェックバッジ、確認待ちの金色スイープ＋感嘆符バッジ](../../assets/menu-bar-attention.png)
 
 ## 設定
 
@@ -124,7 +125,7 @@ macOS のメニューバーに DSH のクジラのロゴが表示されます。
 | `allowDisplaySleep` | `false` | `true` / `false` | `true` は画面が消灯・ロックされてもシステムを起きたままにします。`false` は画面も起きたままにします |
 | `graceSeconds` | `60` | `0`–`300` | `task` モードで全タスク終了後にスリープ防止を解除するまでの待ち時間（秒） |
 | `showInMenuBar` | `true` | `true` / `false` | macOS のメニューバーに DSH アイコンを表示（デスクトップ版のみ） |
-| `attentionAnimation` | `true` | `true` / `false` | タスク実行中・確認待ちの間、青／金色の光のスイープを繰り返す（オフでも静的色を表示。macOS の視差効果を減らすが優先） |
+| `attentionAnimation` | `true` | `true` / `false` | タスク実行中・確認待ちの間、青／金色の光のスイープを繰り返す（オフでも静的色とバッジを表示。macOS の視差効果を減らすが優先） |
 
 ## 仕組みとプライバシー
 

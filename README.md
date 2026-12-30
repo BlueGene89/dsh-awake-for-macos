@@ -19,14 +19,14 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 - **常亮**：一直常开、仅任务（含排队消息/后台任务与宽限期），或熄屏锁屏后继续运行。
 - **设置**：在设置页调整模式、熄屏策略、宽限期，以及菜单栏图标和轻扫提醒开关。
-- **菜单栏**：鲸鱼状态一目了然（空闲白、运行蓝闪、完成待查看静态蓝、待确认金闪），并可查看/新建对话、切模式、重启或退出。
+- **菜单栏**：鲸鱼状态一目了然（空闲单色、运行蓝色轻扫+环形标记、完成待查看静态蓝+对勾标记、待确认金色轻扫+感叹号标记；颜色随深浅菜单栏自动适配），并可查看/新建对话、切模式、重启或退出。
 
 ## 一键安装（新手推荐）
 
 打开 DeepSeek Harness，复制下面这段话发送给它，让 DeepSeek 自动帮你安装并启用：
 
 ```text
-请使用 DeepSeek Harness 的插件管理器，帮我安装并启用插件 dsh-awake-for-macos（Awake for macOS）。优先从 npm 包 dsh-awake-for-macos 安装；如果找不到，请用这个安装包：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz 。装好后确认插件已启用，并告诉我是否需要重启；如果需要我确认权限，请一步步提示我。
+请使用 DeepSeek Harness 的插件管理器，帮我安装并启用插件 dsh-awake-for-macos（Awake for macOS）。优先从 npm 包 dsh-awake-for-macos 安装；如果找不到，请用这个安装包：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz 。装好后确认插件已启用，并告诉我是否需要重启；如果需要我确认权限，请一步步提示我。
 ```
 
 如果 DeepSeek 提示需要确认权限、启用插件或重启应用，按它的提示操作即可。
@@ -53,14 +53,15 @@ Awake for macOS 是给 [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 
 - macOS 桌面版 DeepSeek Harness（DSH）
 - DSH `^0.4.0-rc.1`
-- 仅 macOS 生效；其他平台或 Web 版不会启动 `caffeinate`
+- macOS 13 或更高版本
+- 仅 macOS 生效；Linux / Windows 不会启动 `caffeinate`
 
 ## 安装
 
 ### 方式一：安装 Release 包（推荐）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
 ```
 
 也可以在 DeepSeek Harness Desktop 中打开「插件 → 添加插件」，粘贴上面的压缩包地址。
@@ -110,9 +111,9 @@ macOS 顶部菜单栏会出现 DSH 的鲸鱼图标。点击图标打开菜单：
 
 可在 `设置 → 保持唤醒 → 菜单栏` 中关闭「在菜单栏显示 DSH 图标」。
 
-菜单栏鲸鱼有四种状态：**空闲**时是默认单色（深色菜单栏下呈白色）；**有任务执行**时显示 DeepSeek 品牌蓝（`#4D6BFE`，也就是 DeepSeek 手机 App 的鲸鱼蓝），并持续轻扫；**任务完成、等待你查看**时保持静态蓝色，不再闪动或轻扫；**需要你确认或审批**时显示暖金色，并持续轻扫（优先于蓝色）。全部任务结束并查看完成后恢复默认单色。系统开启「减弱动态效果」时只显示静态颜色。可在 `设置 → 保持唤醒 → 菜单栏 → 持续轻扫提醒` 关闭轻扫（仍保留静态蓝/金色）。
+菜单栏鲸鱼有四种状态：**空闲**时是默认单色（深色菜单栏下呈白色，浅色菜单栏下呈深色）；**有任务执行**时显示蓝色（浅色菜单栏为 DeepSeek 品牌蓝 `#4D6BFE`，深色菜单栏提亮为 `#7C94FF`），持续轻扫，并带**开口圆环**标记；**任务完成、等待你查看**时保持静态蓝色、不再轻扫，并带**对勾**标记；**需要你确认或审批**时显示暖金色（浅色菜单栏加深为 `#B45309`，深色菜单栏为 `#FACD68`），持续轻扫，并带**感叹号**标记（优先于蓝色）。全部任务结束并查看完成后恢复默认单色。高对比度模式下颜色会进一步增强对比。系统开启「减弱动态效果」或关闭「持续轻扫提醒」时不再播放轻扫动画，但仍可通过颜色和静态标记区分状态。
 
-![菜单栏状态：空闲单色、任务运行蓝色轻扫、完成待查看静态蓝、需要确认金色轻扫](assets/menu-bar-attention.png)
+![菜单栏状态：空闲单色、任务运行蓝色轻扫并带圆环标记、完成待查看静态蓝并带对勾标记、需要确认金色轻扫并带感叹号标记](assets/menu-bar-states-zh.png)
 
 ## 配置
 
@@ -124,7 +125,7 @@ macOS 顶部菜单栏会出现 DSH 的鲸鱼图标。点击图标打开菜单：
 | `allowDisplaySleep` | `false` | `true` / `false` | `true` 允许屏幕按系统设置熄灭并锁屏，系统和任务继续运行；`false` 屏幕也保持常亮 |
 | `graceSeconds` | `60` | `0`–`300` | 「仅任务」模式下，全部任务结束后等待多久释放唤醒 |
 | `showInMenuBar` | `true` | `true` / `false` | 是否在 macOS 菜单栏显示 DSH 图标（仅桌面版） |
-| `attentionAnimation` | `true` | `true` / `false` | 任务运行 / 等待确认期间是否持续播放蓝色 / 金色轻扫；完成待查看始终为静态蓝色（关闭后保留静态颜色；系统减弱动态效果始终优先） |
+| `attentionAnimation` | `true` | `true` / `false` | 任务运行 / 等待确认期间是否持续播放蓝色 / 金色轻扫；完成待查看始终为静态蓝色（关闭后保留静态颜色和标记；系统减弱动态效果始终优先） |
 
 ## 工作原理与隐私
 

@@ -11,7 +11,7 @@
 
 [简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/screenshot-1.png" width="420" alt="Awake for macOS menu-bar states">
+<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
 
 Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop unter macOS. Es nutzt das integrierte Dienstprogramm `caffeinate`, um den Mac bei Bedarf wach zu halten: immer oder nur während Agenten und Hintergrundaufgaben laufen. Optional dürfen Display und Bildschirmsperre wie gewohnt einschalten, während System und Aufgaben weiterlaufen.
 
@@ -19,14 +19,14 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 
 - **Wach halten**: immer aktiv, nur während Aufgaben laufen (inkl. Warteschlangen, Hintergrundjobs und Karenzzeit) oder nach Display-Schlaf und Sperre.
 - **Einstellungen**: Modus, Display-Schlaf-Verhalten, Karenzzeit sowie Menüleisten-Symbol und Sweep-Erinnerungen steuern.
-- **Menüleiste**: Der Wal zeigt den Status auf einen Blick (Leerlauf weiß, Lauf blau mit Sweep, erledigt/ungesehen statisch blau, Bestätigung gold mit Sweep) und öffnet Aufgaben, neuen Chat, Moduswechsel, Neustart oder Beenden.
+- **Menüleiste**: Der Wal zeigt den Status auf einen Blick (Leerlauf einfarbig, Lauf blau mit Sweep und Ring-Badge, erledigt/ungesehen statisch blau mit Haken-Badge, Bestätigung gold mit Sweep und Ausrufezeichen-Badge; Farben passen sich an helle und dunkle Menüleisten an) und öffnet Aufgaben, neuen Chat, Moduswechsel, Neustart oder Beenden.
 
 ## Ein-Klick-Installation (für Einsteiger)
 
 Öffne DeepSeek Harness, kopiere die folgende Nachricht in den Chat und lass DeepSeek das Plugin installieren und aktivieren:
 
 ```text
-Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
+Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
 ```
 
 Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivieren oder die App neu zu starten, folge einfach den Hinweisen.
@@ -53,14 +53,15 @@ Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivier
 
 - DeepSeek Harness Desktop unter macOS
 - DSH `^0.4.0-rc.1`
-- Nur unter macOS wirksam; Web-Version und andere Plattformen starten kein `caffeinate`
+- macOS 13 oder neuer
+- Nur unter macOS wirksam; Linux und Windows starten kein `caffeinate`
 
 ## Installation
 
 ### Variante 1: Release-Paket installieren (empfohlen)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.8/dsh-awake-for-macos-0.9.8.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.9/dsh-awake-for-macos-0.9.9.tgz
 ```
 
 Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.
@@ -110,9 +111,9 @@ Das offizielle DSH-Wal-Logo erscheint in der macOS-Menüleiste. Ein Klick öffne
 
 Unter `Settings → Stay awake → Menu bar` lässt sich **Show DSH icon in the menu bar** ausschalten.
 
-Der Wal in der Menüleiste kennt vier Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler Menüleiste); **während eine Aufgabe läuft** wird er DeepSeek-Blau (`#4D6BFE`, das Blau des Wals in der DeepSeek-App) mit wiederholtem, weichem Licht-Sweep; **wenn eine Aufgabe fertig ist und auf Ihre Ansicht wartet**, bleibt er statisch blau ohne Sweep; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold mit demselben Sweep (Gold hat Vorrang vor Blau). Nach Ende und Ansicht aller Aufgaben wird der Wal wieder einfarbig. Ist „Bewegung reduzieren“ in macOS aktiv, erscheint nur die statische Farbe. Unter `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` lässt sich der Sweep ausschalten; die statischen Blau-/Goldfarben bleiben.
+Der Wal in der Menüleiste kennt vier Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler, dunkel auf heller Menüleiste); **während eine Aufgabe läuft** wird er blau (DeepSeek-Blau `#4D6BFE` auf heller, aufgehellt zu `#7C94FF` auf dunkler Menüleiste) mit wiederholtem, weichem Licht-Sweep und einem **offenen Ring**-Badge; **wenn eine Aufgabe fertig ist und auf Ihre Ansicht wartet**, bleibt er statisch blau ohne Sweep und zeigt ein **Haken**-Badge; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold (`#B45309` auf heller, `#FACD68` auf dunkler Menüleiste) mit demselben Sweep und einem **Ausrufezeichen**-Badge (Gold hat Vorrang vor Blau). Nach Ende und Ansicht aller Aufgaben wird der Wal wieder einfarbig. Der Hoher-Kontrast-Modus verstärkt die Kontraste zusätzlich. Bei „Bewegung reduzieren“ oder ausgeschaltetem `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` entfällt der Sweep, Farben und statische Badges unterscheiden die Zustände aber weiterhin.
 
-![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep, statisches Blau für erledigte Aufgaben, goldener Bestätigungs-Sweep](../../assets/menu-bar-attention.png)
+![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep mit Ring-Badge, statisches Blau für erledigte Aufgaben mit Haken-Badge, goldener Bestätigungs-Sweep mit Ausrufezeichen-Badge](../../assets/menu-bar-attention.png)
 
 ## Konfiguration
 
@@ -124,7 +125,7 @@ Die Einstellungen liegen in der Plugin-Konfiguration des DSH-Profils und wirken 
 | `allowDisplaySleep` | `false` | `true` / `false` | `true`: Display darf schlafen und sperren, System bleibt wach; `false`: Display bleibt ebenfalls wach |
 | `graceSeconds` | `60` | `0`–`300` | Wartezeit nach Ende aller Aufgaben im Modus `task`, bevor die Wachsperre freigegeben wird |
 | `showInMenuBar` | `true` | `true` / `false` | DSH-Symbol in der macOS-Menüleiste anzeigen (nur Desktop) |
-| `attentionAnimation` | `true` | `true` / `false` | Blauer / goldener Licht-Sweep bei laufenden Aufgaben bzw. offener Bestätigung (aus = nur statische Farben; macOS „Bewegung reduzieren“ hat Vorrang) |
+| `attentionAnimation` | `true` | `true` / `false` | Blauer / goldener Licht-Sweep bei laufenden Aufgaben bzw. offener Bestätigung (aus = keine Bewegung, aber Farben und statische Badges bleiben; macOS „Bewegung reduzieren“ hat Vorrang) |
 
 ## Funktionsweise und Datenschutz
 

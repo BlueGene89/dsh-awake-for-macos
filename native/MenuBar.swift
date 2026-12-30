@@ -20,6 +20,156 @@ struct MenuState: Codable {
     let unreadCount: Int
 }
 
+struct MenuIconStyle: Equatable {
+    let isDark: Bool
+    let highContrast: Bool
+
+    var key: String {
+        "\(isDark ? "dark" : "light")-\(highContrast ? "contrast" : "normal")"
+    }
+}
+
+/// Draws the colored whale and its static state badge. The badge makes
+/// running, completed-unread and attention distinct even when motion is off.
+enum MenuIconRenderer {
+    private struct RGB {
+        let r: Double
+        let g: Double
+        let b: Double
+
+        var cgColor: CGColor {
+            CGColor(srgbRed: r, green: g, blue: b, alpha: 1)
+        }
+    }
+
+    private static let canvas: CGFloat = 64
+    private static let badgeCenter = CGPoint(x: 47, y: 15.5)
+    private static let badgeRadius: CGFloat = 10.5
+    private static let cutoutRadius: CGFloat = 13.5
+
+    private static func whaleColor(for state: String, style: MenuIconStyle) -> RGB {
+        if state == "attention" {
+            if style.isDark {
+                return style.highContrast
+                    ? RGB(r: 1.00, g: 0.851, b: 0.541)
+                    : RGB(r: 0.980, g: 0.804, b: 0.408)
+            }
+            return style.highContrast
+                ? RGB(r: 0.541, g: 0.239, b: 0.020)
+                : RGB(r: 0.706, g: 0.325, b: 0.035)
+        }
+        if style.isDark {
+            return style.highContrast
+                ? RGB(r: 0.663, g: 0.722, b: 1.00)
+                : RGB(r: 0.486, g: 0.580, b: 1.00)
+        }
+        return style.highContrast
+            ? RGB(r: 0.184, g: 0.286, b: 0.820)
+            : RGB(r: 0.302, g: 0.420, b: 0.996)
+    }
+
+    private static func glyphColor(style: MenuIconStyle) -> RGB {
+        style.isDark
+            ? RGB(r: 0.063, g: 0.082, b: 0.122)
+            : RGB(r: 1.0, g: 1.0, b: 1.0)
+    }
+
+    private static func badgeRect(radius: CGFloat) -> CGRect {
+        CGRect(
+            x: badgeCenter.x - radius,
+            y: badgeCenter.y - radius,
+            width: radius * 2,
+            height: radius * 2
+        )
+    }
+
+    private static func stroke(_ ctx: CGContext, color: RGB, width: CGFloat, path: CGPath) {
+        ctx.addPath(path)
+        ctx.setStrokeColor(color.cgColor)
+        ctx.setLineWidth(width)
+        ctx.setLineCap(.round)
+        ctx.setLineJoin(.round)
+        ctx.strokePath()
+    }
+
+    private static func drawRunningGlyph(_ ctx: CGContext, color: RGB) {
+        let path = CGMutablePath()
+        path.addArc(
+            center: badgeCenter,
+            radius: 4.7,
+            startAngle: 0.65,
+            endAngle: 5.55,
+            clockwise: false
+        )
+        stroke(ctx, color: color, width: 3.3, path: path)
+    }
+
+    private static func drawUnreadGlyph(_ ctx: CGContext, color: RGB) {
+        let path = CGMutablePath()
+        path.move(to: CGPoint(x: 42.4, y: 15.7))
+        path.addLine(to: CGPoint(x: 45.9, y: 12.0))
+        path.addLine(to: CGPoint(x: 52.0, y: 19.4))
+        stroke(ctx, color: color, width: 3.4, path: path)
+    }
+
+    private static func drawAttentionGlyph(_ ctx: CGContext, color: RGB) {
+        let path = CGMutablePath()
+        path.move(to: CGPoint(x: badgeCenter.x, y: 14.3))
+        path.addLine(to: CGPoint(x: badgeCenter.x, y: 20.5))
+        stroke(ctx, color: color, width: 3.6, path: path)
+        ctx.setFillColor(color.cgColor)
+        ctx.fillEllipse(in: CGRect(x: badgeCenter.x - 1.9, y: 9.3, width: 3.8, height: 3.8))
+    }
+
+    static func baseImage(state: String, style: MenuIconStyle, maskImage: CGImage) -> NSImage? {
+        guard state == "attention" || state == "running" || state == "unread" else { return nil }
+        guard let ctx = CGContext(
+            data: nil,
+            width: Int(canvas),
+            height: Int(canvas),
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        ctx.interpolationQuality = .high
+        ctx.setShouldAntialias(true)
+        let rect = CGRect(x: 0, y: 0, width: canvas, height: canvas)
+
+        // Use the whale's alpha as a mask, then replace it with the state color.
+        ctx.draw(maskImage, in: rect)
+        let stateColor = whaleColor(for: state, style: style)
+        ctx.setBlendMode(.sourceIn)
+        ctx.setFillColor(stateColor.cgColor)
+        ctx.fill(rect)
+        ctx.setBlendMode(.normal)
+
+        // Leave a clean gap around the badge so it separates from the whale.
+        ctx.setBlendMode(.clear)
+        ctx.fillEllipse(in: badgeRect(radius: cutoutRadius))
+        ctx.setBlendMode(.normal)
+        ctx.setFillColor(stateColor.cgColor)
+        ctx.fillEllipse(in: badgeRect(radius: badgeRadius))
+
+        let glyph = glyphColor(style: style)
+        switch state {
+        case "running":
+            drawRunningGlyph(ctx, color: glyph)
+        case "unread":
+            drawUnreadGlyph(ctx, color: glyph)
+        case "attention":
+            drawAttentionGlyph(ctx, color: glyph)
+        default:
+            break
+        }
+
+        guard let cgImage = ctx.makeImage() else { return nil }
+        let image = NSImage(cgImage: cgImage, size: NSSize(width: 18, height: 18))
+        image.isTemplate = false
+        return image
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var state: MenuState?
@@ -36,6 +186,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var blueImage: NSImage?
     private var whiteImage: NSImage?
     private var darkImage: NSImage?
+    private var whaleMaskImage: CGImage?
+    private var iconCache: [String: NSImage] = [:]
+    private var currentStyleKey = ""
 
     private var port: Int = 0
     private var token: String = ""
@@ -72,6 +225,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     deinit {
         NSWorkspace.shared.notificationCenter.removeObserver(self)
+        NotificationCenter.default.removeObserver(self)
+        DistributedNotificationCenter.default().removeObserver(self)
     }
 
     private func text(_ key: String) -> String {
@@ -124,6 +279,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             buttonImage.size = NSSize(width: 18, height: 18)
             buttonImage.isTemplate = true
             normalImage = buttonImage
+            whaleMaskImage = buttonImage.cgImage(forProposedRect: nil, context: nil, hints: nil)
             statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
             statusItem.button?.image = buttonImage
         } else {
@@ -170,6 +326,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,
             object: nil
         )
+        DistributedNotificationCenter.default().addObserver(
+            self,
+            selector: #selector(appearanceChanged),
+            name: Notification.Name("AppleInterfaceThemeChangedNotification"),
+            object: nil
+        )
+    }
+
+    private func iconStyle() -> MenuIconStyle {
+        let isDark = statusItem?.button?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        return MenuIconStyle(
+            isDark: isDark,
+            highContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+        )
+    }
+
+    @objc private func appearanceChanged() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, let state = self.state else { return }
+            self.applyIconState(state)
+        }
     }
 
     @objc private func accessibilityOptionsChanged() {
@@ -217,8 +394,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func idleBitmap() -> NSImage? {
-        let dark = statusItem?.button?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        return dark ? whiteImage : darkImage
+        return iconStyle().isDark ? whiteImage : darkImage
     }
 
     private func setShown(_ image: NSImage?) {
@@ -242,20 +418,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stopTransition()
     }
 
-    private func baseImage(for key: String) -> NSImage? {
-        if key == "attention" { return goldImage ?? normalImage }
-        if key == "running" || key == "unread" { return blueImage ?? normalImage }
-        return normalImage
+    private func baseImage(for key: String, style: MenuIconStyle? = nil) -> NSImage? {
+        if key != "attention" && key != "running" && key != "unread" {
+            return normalImage
+        }
+        let style = style ?? iconStyle()
+        let cacheKey = "\(key)|\(style.key)"
+        if let cached = iconCache[cacheKey] { return cached }
+        var image: NSImage?
+        if let mask = whaleMaskImage {
+            image = MenuIconRenderer.baseImage(state: key, style: style, maskImage: mask)
+        }
+        if image == nil {
+            image = key == "attention" ? (goldImage ?? normalImage) : (blueImage ?? normalImage)
+        }
+        if let image = image {
+            iconCache[cacheKey] = image
+        }
+        return image
     }
 
     private func applyIconState(_ state: MenuState) {
+        let style = iconStyle()
+        let styleChanged = style.key != currentStyleKey
+        currentStyleKey = style.key
         let attention = state.attentionCount > 0
         let running = state.activeCount > 0
         let unread = state.unreadCount > 0
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let motionAllowed = state.attentionAnimation && !reduceMotion
         let targetKey = attention ? "attention" : (running ? "running" : (unread ? "unread" : "idle"))
-        let targetImage = baseImage(for: targetKey)
+        let targetImage = baseImage(for: targetKey, style: style)
+
+        // Appearance, contrast or menu-bar polarity changes need a new bitmap
+        // and a fresh sheen, but no cross-state animation.
+        if styleChanged {
+            stopAnimations()
+            currentBaseKey = targetKey
+            completeBase(key: targetKey, motionAllowed: motionAllowed)
+            return
+        }
 
         if targetKey != currentBaseKey {
             let previousKey = currentBaseKey
