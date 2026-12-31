@@ -586,7 +586,7 @@ export function apply(ctx, config = {}) {
   }
 
   // Keep the framework's generated form for this row out of the Plugins page;
-  // the plugin draws both its settings section and its header control itself.
+  // the plugin draws its own settings tab and its header control itself.
   const settings = getService(ctx, 'settings')
   if (settings !== undefined && typeof settings.configure === 'function') {
     try {

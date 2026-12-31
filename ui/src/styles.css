@@ -2,8 +2,6 @@
    All switches, buttons, selects, radio cards, dialogs, tooltips and callouts
    come directly from Radix Themes; this file positions our two surfaces. */
 
-.awake-nav-icon { display: inline-flex; align-items: center; justify-content: center; }
-
 /* DSH and its appearance plugins set a global superellipse/squircle
    corner-shape. Radix Themes is authored for the CSS default (round), so restore
    round corners across our whole Radix subtree and its portals. Without this,
@@ -168,18 +166,6 @@
   padding-bottom: 8px;
 }
 .awake-settings > * { flex-shrink: 0; }
-.awake-page-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-3);
-  color: var(--amber-11);
-  background: var(--amber-a3);
-}
-.awake-page-icon .awake-sun { color: var(--amber-11); }
 .awake-status-meta { padding-left: 15px; }
 .awake-foot { margin: 0 !important; line-height: 1.5 !important; }
 

@@ -12,14 +12,14 @@
 
 [简体中文](../../README.md) | [English](README.en.md) | 日本語 | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
+![Awake for macOS menu-bar states](../../assets/menu-bar-attention.png)
 
 Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop 向けのスリープ防止プラグインです。macOS 標準の `caffeinate` を使い、必要なときに Mac を起きたままにします。常時オン、またはエージェントやバックグラウンドジョブの実行中だけにするかを選べ、ディスプレイが消灯・ロックされた後も実行を続けるオプションもあります。
 
 **3 つの特長：常時オン · 設定 · メニューバー**
 
 - **常時オン**：常時オン、タスク実行中のみ（待機メッセージ・バックグラウンドジョブ・猶予時間を含む）、またはディスプレイ消灯・ロック後も継続。
-- **設定**：設定ページでモード、ディスプレイ消灯ポリシー、猶予時間、メニューバーアイコンとスイープ通知を調整。
+- **設定**：プラグインページの「設定」タブでモード、ディスプレイ消灯ポリシー、猶予時間、メニューバーアイコンとスイープ通知を調整。
 - **メニューバー**：クジラが状態をひと目で表示（待機は単色、実行中は青いスイープ、完了確認待ちは静的な青、確認待ちは金色のスイープ。配色は明暗のメニューバーに自動対応）し、タスク確認・新しい会話・モード切替・再起動・終了を実行できます。
 
 ## ワンクリックインストール（初心者向け）
@@ -27,7 +27,7 @@ Awake for macOS は macOS 版 [DeepSeek Harness](https://github.com/deepseek-ai/
 DeepSeek Harness を開き、下のプロンプトをコピーしてチャットに送るだけで、DeepSeek がプラグインのインストールと有効化を行います：
 
 ```text
-DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
+DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-awake-for-macos（Awake for macOS）をインストールして有効にしてください。npm パッケージ dsh-awake-for-macos を優先し、見つからない場合はこのインストールパッケージを使ってください：https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.11/dsh-awake-for-macos-0.9.11.tgz 。インストール後に有効化されていることを確認し、再起動が必要かどうか教えてください。承認が必要な場合は手順を一つずつ案内してください。
 ```
 
 許可の確認、プラグインの有効化、アプリの再起動を求められた場合は、表示される指示に従ってください。
@@ -38,17 +38,17 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 - **タスク実行中のみ**：実行中のエージェント、待機中のエージェントメッセージ、バックグラウンドジョブがある間はスリープを防ぎ、すべて終了したら猶予時間（既定 60 秒、0〜300 秒で設定可能）の後に解除します。
 - **ディスプレイ消灯・ロック後も継続**（任意）：macOS の設定に従って画面を消灯・ロックしつつ、システムはスリープさせずタスクを継続します。オフの場合は画面も起きたまま保ちます。
 - **右上の太陽**：クリックでオフ／前回のモードを切り替え、右の小さな矢印でパネルを開きます。パネルではモードとディスプレイ設定を切り替えられます。パネル外をクリック、フォーカスを外す、`Esc` を押すと閉じます。
-- **設定ページ**：`Settings → Stay awake` にリアルタイム状態、モード選択、ディスプレイのスリープ設定があります。
+- **プラグイン設定ページ**：`Plugins → Awake for macOS → Settings` にリアルタイム状態、モード選択、ディスプレイのスリープ設定があります。同じページの「概要」タブでこの説明を確認できます。
 - **グローバル操作**：アカウントメニューに **Reload page** と **Restart app** があり、会話・プラグイン・設定などどのページからでも使えます。タスクの実行中に再起動すると確認が表示されます。
 - **ネイティブで軽量**：macOS 標準の `caffeinate` 子プロセスだけを使い、DSH Host の寿命に紐付けます。システムの電源設定を変更せず、root 権限も不要です。
-- **メニューバーアイコン**：macOS のメニューバーに DSH 公式ロゴを表示し、実行中／最近のタスク、セッションを開く、新しい会話、ページ再読み込み、スリープ防止モード、再起動、終了を操作できます。設定ページで非表示にできます。
+- **メニューバーアイコン**：macOS のメニューバーに DSH 公式ロゴを表示し、実行中／最近のタスク、セッションを開く、新しい会話、ページ再読み込み、スリープ防止モード、再起動、終了を操作できます。プラグインの「設定」タブで非表示にできます。
 - **UI**：公式 [Radix Themes](https://www.radix-ui.com/themes) コンポーネントを採用し、ダーク／ライト表示に対応します。
 
 ## スクリーンショット
 
-| 設定ページ | アカウントメニューのグローバル操作 |
+| プラグイン設定ページ | アカウントメニューのグローバル操作 |
 | --- | --- |
-| ![設定ページ](../../assets/screenshot-2.png) | ![グローバル操作](../../assets/screenshot-3.png) |
+| ![プラグイン設定ページ](../../assets/screenshot-2.png) | ![グローバル操作](../../assets/screenshot-3.png) |
 
 ## 動作環境
 
@@ -62,7 +62,7 @@ DeepSeek Harness のプラグインマネージャーで、プラグイン dsh-a
 ### 方法 1：Release パッケージをインストール（推奨）
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.11/dsh-awake-for-macos-0.9.11.tgz
 ```
 
 DeepSeek Harness Desktop の「プラグイン → プラグインを追加」から上記の URL を貼り付けてもインストールできます。
@@ -89,9 +89,9 @@ dsh plugin --profile desktop add link:/absolute/path/to/dsh-awake-for-macos
 - 右の小さな矢印をクリック：パネルを開き、`オフ` / `常時` / `タスクのみ` を選択するか、**ディスプレイ消灯・ロック後も継続**を切り替えます。
 - 太陽にカーソルを合わせると現在の状態が表示されます。
 
-### 設定ページ
+### プラグイン設定ページ
 
-`Settings → Stay awake` を開くと、リアルタイム状態と実行中の `caffeinate` プロセス、3 つのモード、ディスプレイのスリープ設定、タスクモードの猶予時間を確認・変更できます。
+`Plugins → Awake for macOS → Settings` を開くと、リアルタイム状態と実行中の `caffeinate` プロセス、3 つのモード、ディスプレイのスリープ設定、タスクモードの猶予時間を確認・変更できます。
 
 ### グローバル操作
 
@@ -110,9 +110,9 @@ macOS のメニューバーに DSH のクジラのロゴが表示されます。
 - **スリープ防止**：オフ／常時オン／タスク実行中のみ
 - **Restart app…**、**Quit DeepSeek Harness…**：タスク実行中は先に確認します
 
-`Settings → Stay awake → Menu bar` で「Show DSH icon in the menu bar」をオフにできます。
+`Plugins → Awake for macOS → Settings → Menu bar` で「Show DSH icon in the menu bar」をオフにできます。
 
-メニューバーのクジラには 4 つの状態があります：**アイドル**時は既定の単色（暗いメニューバーでは白、明るいメニューバーでは濃色）。**タスク実行中**は青（明るいメニューバーでは DeepSeek ブランドブルー `#4D6BFE`、暗いメニューバーでは `#7C94FF` に明るく調整）になり、優しいスイープを繰り返します。**タスクが完了して確認待ち**のときはスイープせず静的な青のままです。**確認や承認待ち**のときは暖かい金色（明るいメニューバーでは `#B45309`、暗いメニューバーでは `#FACD68`）になり、同じスイープを再生します（金色が優先）。すべてのタスクが終わって確認済みになると単色に戻ります。ハイコントラストモードではさらにコントラストが強まります。macOS の「視差効果を減らす」が有効な場合や `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` をオフにした場合はスイープが止まり、実行中と完了確認待ちはどちらも静的な青になります。
+メニューバーのクジラには 4 つの状態があります：**アイドル**時は既定の単色（暗いメニューバーでは白、明るいメニューバーでは濃色）。**タスク実行中**は青（明るいメニューバーでは DeepSeek ブランドブルー `#4D6BFE`、暗いメニューバーでは `#7C94FF` に明るく調整）になり、優しいスイープを繰り返します。**タスクが完了して確認待ち**のときはスイープせず静的な青のままです。**確認や承認待ち**のときは暖かい金色（明るいメニューバーでは `#B45309`、暗いメニューバーでは `#FACD68`）になり、同じスイープを再生します（金色が優先）。すべてのタスクが終わって確認済みになると単色に戻ります。ハイコントラストモードではさらにコントラストが強まります。macOS の「視差効果を減らす」が有効な場合や `Plugins → Awake for macOS → Settings → Menu bar → Continuous light-sweep reminder` をオフにした場合はスイープが止まり、実行中と完了確認待ちはどちらも静的な青になります。
 
 ![メニューバーの状態：アイドルの単色、実行中の青いスイープ、完了確認待ちの静的な青、確認待ちの金色スイープ](../../assets/menu-bar-attention.png)
 

@@ -8,7 +8,6 @@ import { createPortal } from 'react-dom'
 import {
   AlertDialog,
   Badge,
-  Box,
   Button,
   Callout,
   Card,
@@ -30,7 +29,6 @@ import {
   Info,
   RefreshCw,
   RotateCw,
-  Sun as LucideSun,
   TriangleAlert,
 } from 'lucide-react'
 import { ZH, EN } from './locales.js'
@@ -211,15 +209,6 @@ function SunIcon({ size = 16 }) {
         strokeLinecap="round"
       />
     </svg>
-  )
-}
-
-function SettingsNavIcon({ size = 16, active = false }) {
-  const dark = useDsDarkTheme()
-  return (
-    <span className="awake-nav-icon" data-active={active ? '1' : '0'} style={{ color: dark ? '#fbbf24' : '#b45309', opacity: active ? 1 : 0.9 }}>
-      <LucideSun size={size} strokeWidth={2} style={{ color: dark ? '#fbbf24' : '#b45309' }} aria-hidden="true" />
-    </span>
   )
 }
 
@@ -672,8 +661,8 @@ function QuickControl() {
   )
 }
 
-// ----------------------------------------------------------------- settings page
-function SettingsSection() {
+// ----------------------------------------------------------- plugin page settings
+function PluginSettings() {
   const t = useT()
   const { state, error: pollError } = useAwakeState()
   const { saving, saveError, update } = useUpdate()
@@ -681,14 +670,7 @@ function SettingsSection() {
   if (!state) {
     return (
       <AwakeTheme asChild>
-        <div className="awake-settings" data-awake-settings="1">
-          <Flex align="center" gap="3">
-            <Flex align="center" justify="center" className="awake-page-icon"><SunIcon size={18} /></Flex>
-            <Box>
-              <Heading as="h1" size="5" mb="1">{t('settings.title')}</Heading>
-              <Text size="2" color="gray">{t('settings.subtitle')}</Text>
-            </Box>
-          </Flex>
+        <div className="awake-settings" data-awake-settings="1" data-awake-settings-embedded="1">
           <Flex align="center" gap="2">
             {pollError ? null : <Spinner size="2" />}
             <Text size="1" color={pollError ? 'red' : 'gray'}>
@@ -713,15 +695,7 @@ function SettingsSection() {
 
   return (
     <AwakeTheme asChild>
-      <div className="awake-settings" data-awake-settings="1">
-        <Flex align="center" gap="3">
-          <Flex align="center" justify="center" className="awake-page-icon"><SunIcon size={18} /></Flex>
-          <Box>
-            <Heading as="h1" size="5" mb="1">{t('settings.title')}</Heading>
-            <Text size="2" color="gray">{t('settings.subtitle')}</Text>
-          </Box>
-        </Flex>
-
+      <div className="awake-settings" data-awake-settings="1" data-awake-settings-embedded="1">
         <Card variant="surface" size="2" className="awake-card">
           <Flex direction="column" gap="2" aria-live="polite">
             <Flex align="center" gap="2">
@@ -981,26 +955,14 @@ export function apply(ctx) {
     ),
   )
 
-  ctx.slots.inject('settings.section', () =>
+  ctx.slots.inject('plugins.bundle.config', () =>
     ctx.slots.register(
       {
-        name: 'settings.section',
-        id: 'dsh-awake-for-macos',
-        order: 15,
-        label: () => translate('settings.title'),
+        name: 'plugins.bundle.config',
+        key: NS,
+        locale: NS,
       },
-      SettingsSection,
-    ),
-  )
-
-  ctx.slots.inject('settings.section.icon', () =>
-    ctx.slots.register(
-      {
-        name: 'settings.section.icon',
-        id: 'dsh-awake-for-macos',
-        label: () => translate('settings.title'),
-      },
-      SettingsNavIcon,
+      PluginSettings,
     ),
   )
 

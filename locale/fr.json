@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Awake for macOS",
-    "description": "Maintient le Mac éveillé selon les besoins : toujours actif, uniquement pendant les tâches (avec délai de grâce) ou après extinction et verrouillage de l’écran. Réglez les modes, le délai et les rappels de la barre des menus dans Paramètres. La baleine de la barre des menus adapte ses couleurs aux barres claires et sombres : inactive monochrome, exécution bleue avec balayage, tâche terminée non consultée en bleu uni, confirmation en or avec balayage ; elle ouvre les tâches, une nouvelle conversation, le redémarrage et la fermeture.",
+    "description": "Plugin anti-veille pour DeepSeek Harness Desktop sur macOS : garde le Mac éveillé en permanence, uniquement pendant les tâches (avec un délai de grâce) ou après l’extinction et le verrouillage de l’écran. Réglez les modes, le délai et les rappels de la barre des menus dans l’onglet Paramètres du plugin.",
     "detail": "docs/i18n/README.fr.md"
   }
 }

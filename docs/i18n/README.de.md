@@ -12,14 +12,14 @@
 
 [简体中文](../../README.md) | [English](README.en.md) | [日本語](README.ja.md) | Deutsch | [Español](README.es.md) | [Français](README.fr.md) | [Português](README.pt.md) | [Русский](README.ru.md)
 
-<img src="../../assets/menu-bar-attention.png" width="420" alt="Awake for macOS menu-bar states">
+![Awake for macOS menu-bar states](../../assets/menu-bar-attention.png)
 
 Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop unter macOS. Es nutzt das integrierte Dienstprogramm `caffeinate`, um den Mac bei Bedarf wach zu halten: immer oder nur während Agenten und Hintergrundaufgaben laufen. Optional dürfen Display und Bildschirmsperre wie gewohnt einschalten, während System und Aufgaben weiterlaufen.
 
 **Drei Highlights: Wach halten · Einstellungen · Menüleiste**
 
 - **Wach halten**: immer aktiv, nur während Aufgaben laufen (inkl. Warteschlangen, Hintergrundjobs und Karenzzeit) oder nach Display-Schlaf und Sperre.
-- **Einstellungen**: Modus, Display-Schlaf-Verhalten, Karenzzeit sowie Menüleisten-Symbol und Sweep-Erinnerungen steuern.
+- **Einstellungen**: Modus, Display-Schlaf-Verhalten, Karenzzeit sowie Menüleisten-Symbol und Sweep-Erinnerungen im Tab „Einstellungen“ der Plugin-Seite steuern.
 - **Menüleiste**: Der Wal zeigt den Status auf einen Blick (Leerlauf einfarbig, Lauf blau mit Sweep, erledigt/ungesehen statisch blau, Bestätigung gold mit Sweep; Farben passen sich an helle und dunkle Menüleisten an) und öffnet Aufgaben, neuen Chat, Moduswechsel, Neustart oder Beenden.
 
 ## Ein-Klick-Installation (für Einsteiger)
@@ -27,7 +27,7 @@ Awake for macOS ist ein Schlafschutz-Plugin für [DeepSeek Harness](https://gith
 Öffne DeepSeek Harness, kopiere die folgende Nachricht in den Chat und lass DeepSeek das Plugin installieren und aktivieren:
 
 ```text
-Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
+Bitte installiere und aktiviere das Plugin dsh-awake-for-macos (Awake for macOS) über den DeepSeek-Harness-Plugin-Manager. Bevorzuge das npm-Paket dsh-awake-for-macos; falls es nicht verfügbar ist, nutze dieses Installationspaket: https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.11/dsh-awake-for-macos-0.9.11.tgz. Bestätige danach, dass es aktiviert ist, und sag mir, ob ein Neustart nötig ist; wenn ich etwas bestätigen muss, führe mich Schritt für Schritt.
 ```
 
 Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivieren oder die App neu zu starten, folge einfach den Hinweisen.
@@ -38,17 +38,17 @@ Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivier
 - **Aufgabenmodus**: hält den Mac wach, solange Agenten, wartende Agentennachrichten oder Hintergrundaufgaben aktiv sind; nach dem Ende aller Aufgaben wird die Sperre nach einer Wartezeit (Standard 60 Sekunden, einstellbar 0–300 Sekunden) freigegeben.
 - **Nach Display-Schlaf und Sperre weiterlaufen** (optional): Das Display kann gemäß den macOS-Einstellungen schlafen und sich sperren, während das System wach bleibt und Aufgaben weiterlaufen. Ist die Option aus, bleibt auch das Display wach.
 - **Sonne oben rechts**: Klick schaltet zwischen Aus und dem zuletzt verwendeten Modus um; der kleine Pfeil öffnet das Bedienfeld für Modi und die Display-Option. Klick außerhalb des Bedienfelds, Fokuswechsel oder `Esc` schließt es.
-- **Einstellungsseite**: `Settings → Stay awake` zeigt Live-Status, Modusauswahl und Display-Schalter und ist in den Einstellungen durchsuchbar.
+- **Plugin-Einstellungen**: `Plugins → Awake for macOS → Settings` zeigt Live-Status, Modusauswahl und Display-Schalter. Der Tab „Übersicht“ auf derselben Seite zeigt diese Anleitung.
 - **Globale Aktionen**: Das Kontomenü enthält **Reload page** (Seite neu laden) und **Restart app** (App neu starten) – verfügbar im Chat, unter Plugins, in den Einstellungen und auf anderen Seiten. Bei laufenden Aufgaben fragt der Neustart vorher nach.
 - **Nativ und leichtgewichtig**: verwendet nur den macOS-eigenen `caffeinate`-Prozess, gebunden an die Laufzeit des DSH-Hosts; Systemeinstellungen für die Energieverwaltung werden nicht verändert, root-Rechte sind nicht nötig.
-- **Menüleisten-Symbol**: zeigt das offizielle DSH-Logo in der macOS-Menüleiste mit laufenden und letzten Aufgaben, Öffnen einer Sitzung, neuem Gespräch, Seite neu laden, Schlafschutz-Modi, Neustart und Beenden. Kann in den Einstellungen ausgeschaltet werden.
+- **Menüleisten-Symbol**: zeigt das offizielle DSH-Logo in der macOS-Menüleiste mit laufenden und letzten Aufgaben, Öffnen einer Sitzung, neuem Gespräch, Seite neu laden, Schlafschutz-Modi, Neustart und Beenden. Kann in den Menüleisten-Einstellungen des Plugins ausgeschaltet werden.
 - **Oberfläche**: basiert auf offiziellen [Radix Themes](https://www.radix-ui.com/themes)-Komponenten mit dunkler und heller Darstellung.
 
 ## Screenshots
 
-| Einstellungsseite | Globale Aktionen im Kontomenü |
+| Plugin-Einstellungen | Globale Aktionen im Kontomenü |
 | --- | --- |
-| ![Einstellungsseite](../../assets/screenshot-2.png) | ![Globale Aktionen](../../assets/screenshot-3.png) |
+| ![Plugin-Einstellungen](../../assets/screenshot-2.png) | ![Globale Aktionen](../../assets/screenshot-3.png) |
 
 ## Voraussetzungen
 
@@ -62,7 +62,7 @@ Wenn DeepSeek dich bittet, Berechtigungen zu bestätigen, das Plugin zu aktivier
 ### Variante 1: Release-Paket installieren (empfohlen)
 
 ```sh
-dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.10/dsh-awake-for-macos-0.9.10.tgz
+dsh plugin add https://github.com/BlueGene89/dsh-awake-for-macos/releases/download/v0.9.11/dsh-awake-for-macos-0.9.11.tgz
 ```
 
 Alternativ in DeepSeek Harness Desktop unter **Plugins → Add plugin** die obige Paket-URL einfügen.
@@ -89,9 +89,9 @@ dsh plugin --profile desktop add link:/absoluter/pfad/dsh-awake-for-macos
 - Klick auf den kleinen Pfeil: öffnet das Bedienfeld für `Aus` / `Immer` / `Nur Aufgaben` sowie **Nach Display-Schlaf und Sperre weiterlaufen**.
 - Beim Überfahren der Sonne wird der aktuelle Status angezeigt.
 
-### Einstellungsseite
+### Plugin-Einstellungen
 
-Unter `Settings → Stay awake` findest du Live-Status, den aktiven `caffeinate`-Prozess, die drei Modi, den Display-Schalter und die Wartezeit im Aufgabenmodus.
+Unter `Plugins → Awake for macOS → Settings` findest du Live-Status, den aktiven `caffeinate`-Prozess, die drei Modi, den Display-Schalter und die Wartezeit im Aufgabenmodus.
 
 ### Globale Aktionen
 
@@ -110,9 +110,9 @@ Das offizielle DSH-Wal-Logo erscheint in der macOS-Menüleiste. Ein Klick öffne
 - **Schlafschutz**: Aus / Immer aktiv / Nur bei Aufgaben
 - **Restart app…** und **Quit DeepSeek Harness…**: bei laufenden Aufgaben wird vorher gefragt
 
-Unter `Settings → Stay awake → Menu bar` lässt sich **Show DSH icon in the menu bar** ausschalten.
+Unter `Plugins → Awake for macOS → Settings → Menu bar` lässt sich **Show DSH icon in the menu bar** ausschalten.
 
-Der Wal in der Menüleiste kennt vier Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler, dunkel auf heller Menüleiste); **während eine Aufgabe läuft** wird er blau (DeepSeek-Blau `#4D6BFE` auf heller, aufgehellt zu `#7C94FF` auf dunkler Menüleiste) mit wiederholtem, weichem Licht-Sweep; **wenn eine Aufgabe fertig ist und auf Ihre Ansicht wartet**, bleibt er statisch blau ohne Sweep; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold (`#B45309` auf heller, `#FACD68` auf dunkler Menüleiste) mit demselben Sweep (Gold hat Vorrang vor Blau). Nach Ende und Ansicht aller Aufgaben wird der Wal wieder einfarbig. Der Hoher-Kontrast-Modus verstärkt die Kontraste zusätzlich. Bei „Bewegung reduzieren“ oder ausgeschaltetem `Settings → Stay awake → Menu bar → Continuous light-sweep reminder` entfällt der Sweep; laufende und erledigte/ungesehene Aufgaben erscheinen dann beide statisch blau.
+Der Wal in der Menüleiste kennt vier Zustände: **Leerlauf** ist das einfarbige Standardsymbol (hell auf dunkler, dunkel auf heller Menüleiste); **während eine Aufgabe läuft** wird er blau (DeepSeek-Blau `#4D6BFE` auf heller, aufgehellt zu `#7C94FF` auf dunkler Menüleiste) mit wiederholtem, weichem Licht-Sweep; **wenn eine Aufgabe fertig ist und auf Ihre Ansicht wartet**, bleibt er statisch blau ohne Sweep; **während auf Ihre Bestätigung oder Freigabe gewartet wird**, wird er warmgold (`#B45309` auf heller, `#FACD68` auf dunkler Menüleiste) mit demselben Sweep (Gold hat Vorrang vor Blau). Nach Ende und Ansicht aller Aufgaben wird der Wal wieder einfarbig. Der Hoher-Kontrast-Modus verstärkt die Kontraste zusätzlich. Bei „Bewegung reduzieren“ oder ausgeschaltetem `Plugins → Awake for macOS → Settings → Menu bar → Continuous light-sweep reminder` entfällt der Sweep; laufende und erledigte/ungesehene Aufgaben erscheinen dann beide statisch blau.
 
 ![Menüleisten-Zustände: einfarbiger Leerlauf, blauer Lauf-Sweep, statisches Blau für erledigte Aufgaben, goldener Bestätigungs-Sweep](../../assets/menu-bar-attention.png)
 
